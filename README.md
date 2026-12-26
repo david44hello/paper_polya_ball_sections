@@ -1,20 +1,22 @@
 # Pólya's (1954) Drum Conjecture Holds for Every Solid Stacked from Round Disks, Including Every 3D Ellipsoid
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (2026-12-26)  
+**Version:** `v2` (2026-12-26)  
 **Permanent record:** https://mathpreprints.org/CSDQB.DKBWF  
-**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25649531  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25667559  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25649530
 
 ## Abstract
 
-Pólya's conjecture (1954) says that the number of Dirichlet eigenvalues of the Laplacian up to any energy is at most the leading term of Weyl's law. We prove this, with strict inequality at every positive energy and in every dimension d ≥ 2, for open sets of finite positive volume whose sections perpendicular to one fixed direction are single open balls or empty at almost every height. Both the centers and the radii may vary with the height. This includes every open ellipsoid in three dimensions, even with three different axes, and every open solid of revolution of finite positive volume with filled ball sections. Among the cases known before are tiling domains, Euclidean balls and bounded simply connected planar domains. We follow the transverse counting argument of Blanchi. The new step is the sharp estimate that it needs on balls, a strict inequality for the Fourier multiplier (a² − |ξ|²)₊^(1/2) restricted to a ball. To prove it we convert a pair of radial functions into one function on an interval. For even transverse dimension d − 1, the resulting equation imposes incompatible moments on a finite Hilbert transform. For odd transverse dimension, a one-sided convolution leads to an invertible matrix of endpoint derivatives or, for the even functions on a one-dimensional section, directly to uniqueness.
+Pólya conjectured in 1954 that the number of Dirichlet eigenvalues up to any energy is at most the leading term of Weyl's law. We prove strict inequality at every positive energy for open sets of finite positive volume in dimension two or higher whose sections perpendicular to one fixed direction are single open balls or empty at almost every height. The centers and radii may vary. Every three-dimensional ellipsoid admits such a slicing. We prove a sharp Fourier multiplier inequality on balls and use Blanchi's counting argument to combine the sections. We also prove the strict bound at every positive energy after sufficient linear stretching. One long direction suffices for smooth bounded convex bodies in three dimensions and for ellipsoids in every dimension from two onward. Two long directions suffice for any smooth bounded open set in dimensions three and higher, even with holes. Here length is measured relative to the smallest singular value of the map. Combining the two arguments covers every invertible linear image of a sufficiently small smooth perturbation of the three-dimensional ball. We prove two-term Weyl laws for stretched compact smooth families, and uniformly as frequency times inradius grows for ellipsoids and for convex polytopes with a bounded number of facets. In three dimensions one index threshold gives strict inequality for all higher eigenvalues of all convex polytopes with a prescribed bound on the number of facets, including all tetrahedra however thin. The stretch and index thresholds are qualitative.
 
 ## Contents
 
-- `paper/polya_ball_sections_v1.pdf`: the paper (v1, 8 pages).
-- `paper/polya_ball_sections_v1.tex`: its LaTeX source.
+- `paper/polya_ball_sections_v2.pdf`: the paper (v2, 25 pages).
+- `paper/polya_ball_sections_v2.tex`: its LaTeX source.
 - `SHA256SUMS`: checksums of the files.
+
+Earlier versions remain available at their tags.
 
 ## License
 
@@ -25,7 +27,7 @@ Pólya's conjecture (1954) says that the number of Dirichlet eigenvalues of the 
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 07:45:19 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981662** (`2026-12-26 08:00:02 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_polya_ball_sections/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_polya_ball_sections/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 07:45:19 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981662** (`2026-12-26 08:00:02 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
