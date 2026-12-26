@@ -1,0 +1,362 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Pólya's (1954) Drum Conjecture Holds for Every Solid Stacked from Round Disks, Including Every 3D Ellipsoid},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pv}{\operatorname{pv}}
+\newcommand{\dd}{\,d}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\sgn}{sgn}
+
+\title[Pólya's Conjecture for Sets with Parallel Ball Sections]{Pólya's (1954) Drum Conjecture Holds for Every Solid Stacked from Round Disks, Including Every 3D Ellipsoid}
+\author{Dave Goel}
+\subjclass[2020]{Primary 35P15; Secondary 35P20, 42B15, 44A15}
+\keywords{Dirichlet Laplacian, Pólya's conjecture, eigenvalue counting function, Weyl's law, ellipsoid, Fourier multiplier, finite Hilbert transform}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25649531}{December 26, 2026, 07:45 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/CSDQB.DKBWF}{mathpreprints.org/CSDQB.DKBWF}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Pólya's conjecture (1954) says that the number of Dirichlet eigenvalues of the Laplacian up to any energy is at most the leading term of Weyl's law. We prove this, with strict inequality at every positive energy and in every dimension $d\ge2$, for open sets of finite positive volume whose sections perpendicular to one fixed direction are single open balls or empty at almost every height. Both the centers and the radii may vary with the height. This includes every open ellipsoid in three dimensions, even with three different axes, and every open solid of revolution of finite positive volume with filled ball sections. Among the cases known before are tiling domains, Euclidean balls and bounded simply connected planar domains. We follow the transverse counting argument of Blanchi. The new step is the sharp estimate that it needs on balls, a strict inequality for the Fourier multiplier $(a^2-|\xi|^2)_+^{1/2}$ restricted to a ball. To prove it we convert a pair of radial functions into one function on an interval. For even transverse dimension $d-1$, the resulting equation imposes incompatible moments on a finite Hilbert transform. For odd transverse dimension, a one-sided convolution leads to an invertible matrix of endpoint derivatives or, for the even functions on a one-dimensional section, directly to uniqueness.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/CSDQB.DKBWF}{mathpreprints.org/CSDQB.DKBWF} and \href{https://github.com/david44hello/paper_polya_ball_sections/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-26, 07:45 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25649531}{doi:10.5281/zenodo.25649531} (latest \href{https://doi.org/10.5281/zenodo.25649530}{25649530}) \textperiodcentered{} \href{https://github.com/david44hello/paper_polya_ball_sections/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+
+Let $\Omega\subset\R^d$ be open with finite positive volume $|\Omega|$. Write $\lambda_1(\Omega)\le\lambda_2(\Omega)\le\cdots$ for the eigenvalues of its Dirichlet Laplacian, repeated with multiplicity, $N_\Omega(E)=\#\{k:\lambda_k(\Omega)\le E\}$ for their count, and $\omega_d$ for the volume of the unit ball in $\R^d$. The Dirichlet form domain is $H^1_0(\Omega)$, with functions extended by zero. P\'olya conjectured in 1954 that $N_\Omega(E)$ is at most the leading term $\omega_d(2\pi)^{-d}|\Omega|E^{d/2}$ of Weyl's law at every energy $E>0$; see \cite{FLPS,TW} for the history. We prove this, with strict inequality, for sets that are stacked from parallel balls. These sets need not be convex, and the centers of the balls may move from one height to the next.
+
+\begin{theorem}\label{th:main}
+Let $d\ge2$ and let $\Omega\subset\R^d$ be open with $0<|\Omega|<\infty$.
+Suppose there are orthonormal coordinates $(x,y)\in\R\times\R^{d-1}$ in which
+\[
+ S_x=\{y:(x,y)\in\Omega\}
+\]
+is empty or an open Euclidean ball for almost every $x$. Then
+\[
+ N_\Omega(E)<\frac{\omega_d}{(2\pi)^d}|\Omega|E^{d/2}\qquad (E>0).
+\]
+Equivalently, $\lambda_k(\Omega)>4\pi^2(k/(\omega_d|\Omega|))^{2/d}$ for every $k\ge1$.
+\end{theorem}
+
+In dimension two almost every section must be an interval or empty. In higher dimensions the hypothesis permits a curved path of centers and an arbitrary radius profile compatible with openness and finite volume. An open solid of revolution of finite positive volume qualifies when its nonempty sections perpendicular to the axis are filled balls. Rotational symmetry alone would allow annuli.
+
+\begin{corollary}\label{cor:ell}
+Every open ellipsoid in $\R^3$ satisfies the conclusion of Theorem~\ref{th:main}.
+More generally, this holds for an open ellipsoid in $\R^d$, $d\ge3$, whose defining positive definite quadratic form has ordered eigenvalues $\alpha_1\le\alpha_2=\dots=\alpha_{d-1}\le\alpha_d$.
+\end{corollary}
+\begin{proof}
+In an orthonormal eigenbasis choose a unit vector in the span of the first and last vectors with quadratic value $\alpha_2$. Adjoin the middle $d-2$ vectors. On their joint span the form is $\alpha_2$ times the squared norm. Every parallel section has this same quadratic part, so completing the square gives a ball or the empty set.
+\end{proof}
+
+\paragraph{Known cases.} P\'olya proved the non-strict Dirichlet inequality for tiling domains \cite{P}. Filonov, Levitin, Polterovich and Sher \cite{FLPS} established the strict Dirichlet inequality for Euclidean balls in all dimensions $d\ge2$. Tang and Wang \cite{TW} proved the strict inequality for bounded simply connected planar domains. A bounded connected open planar set whose sections in one fixed direction are all intervals or empty is simply connected, so in the plane Theorem~\ref{th:main} adds little to \cite{TW}. Its main new cases are in dimensions $d\ge3$. For every open set of finite positive volume, Blanchi \cite[Theorem~2]{B} proved a lower bound for $\lambda_k(\Omega)$ with a constant below the conjectured one, namely $0.9522395$ times it for $d=2$ and $0.9224807$ times it for $d=3$. We reach the conjectured constant, for a smaller class of sets.
+
+\paragraph{What we take from Blanchi, and what is new.} The question here is how to handle changing sections without separating the Dirichlet eigenfunctions of $\Omega$. We use the Fourier approximation and unitary phase count of Blanchi \cite[Lemma~4 and proof of Proposition~5]{B}, and Section~\ref{sec:count} follows his proof. His Proposition~5 assumes a common estimate on every bounded open section. In one transverse dimension the interval tests in \cite[proof of Proposition~6]{B} force any nonnegative multiplier satisfying his hypotheses to dominate the semicircle $(1-q^2)_+^{1/2}$ almost everywhere. The same proposition rules out this multiplier on all sections taken together, by testing two disjoint intervals. New here are two steps. First, we prove the estimate with this sharp multiplier, and with strict inequality, when the section is a ball in any dimension (Theorem~\ref{th:ball}). Sections~\ref{sec:variation} to~\ref{sec:odd} contain the proof. Second, we adapt his counting argument so that it uses only the sections present in $\Omega$ and keeps the strict inequality, also when $\Omega$ is unbounded.
+
+\paragraph{The estimate on balls.} Use the unitary Fourier transform with phase $e^{-iy\cdot\xi}$. For $a\ge0$ let $B_a$ on $L^2(\R^n)$ have multiplier $m_a(\xi)=(a^2-|\xi|^2)_+^{1/2}$. At $a=1$ our estimate is the strict version of Blanchi's section inequality on balls, with the semicircle replaced in higher dimensions by the hemisphere.
+\begin{theorem}\label{th:ball}
+For every $n\ge1$, every open ball $S\subset\R^n$, $a\ge0$ and $0\ne v\in H^1_0(S)$,
+\begin{equation}\label{eq:energy}
+ \mathcal E_a(v):=\norm{\nabla v}_2^2-a^2\norm{v}_2^2+
+                  \norm{\ind_S B_av}_2^2>0 .
+\end{equation}
+Equivalently, by Plancherel,
+\[
+ \int_{S^c}|B_av|^2\dd y
+ <\int_{|\xi|>a}(|\xi|^2-a^2)|\widehat v(\xi)|^2\dd\xi .
+\]
+\end{theorem}
+
+The coefficient of the last term in \eqref{eq:energy} cannot be decreased uniformly in $a$. For fixed $v$ in any given sector we have $B_av/a\to v$ in $L^2$ by dominated convergence as $a\to\infty$. Dividing by $a^2$ proves the assertion.
+
+\section{One function for the two variations}\label{sec:variation}
+
+Translate $S$ to the ball of radius $R>0$ centered at the origin. We first reduce \eqref{eq:energy} to real radial functions in arbitrary integer dimension $m\ge1$. Indeed, the form splits into real and imaginary parts and then into orthogonal spherical harmonics. A normalized harmonic of degree $\ell$ times a profile $V(r)$ corresponds to the normalized constant harmonic times $r^{-\ell}V(r)$ in dimension $m=n+2\ell$. This map is isometric in the radial measures and intertwines multiplication by every radial cutoff. To check the Fourier side, the usual spherical harmonic Fourier formula gives the transformed profile at $q>0$ as
+\[
+ (-i)^\ell q^{1-n/2}
+ \int_0^\infty J_{\ell+n/2-1}(qr)V(r)r^{n/2}\dd r .
+\]
+Multiplication by $q^{-\ell}$ gives the radial formula in dimension $m$ up to the constant phase. The identity holds first for smooth profiles supported away from zero and then in $L^2$ by density. For $n=1$ the two harmonics are even and odd ($\ell=0,1$), giving the same formula by the cosine and sine transforms. Thus the map preserves the gradient norm by Plancherel and intertwines $B_a$. Whole-space $H^1$ functions supported in the closed ball belong to $H^1_0$ on the ball, as one sees by contracting their support slightly and mollifying. This proves the reduction, including strictness since at least one component of a nonzero function is nonzero.
+
+Fix $m$ and set $\nu=m/2-1$. On the radial $L^2$ unit sphere in $H^1_0(S)$ in dimension $m$, the minimum of $\mathcal E_a$ is attained. Indeed $\norm{\nabla v}_2^2\le\mathcal E_a(v)+a^2$ on this sphere, so a minimizing sequence is bounded in $H^1_0$. Compact embedding into $L^2$ and weak lower semicontinuity give attainment. The minimum depends continuously on $a$ since $\norm{m_a-m_b}_\infty\le |a^2-b^2|^{1/2}$. At zero it is positive by the Dirichlet Poincar\'e inequality. If \eqref{eq:energy} failed, there would be a positive $a$ with minimum zero. By dilating space by $a$ and relabeling the radius, take $a=1$ at this zero.
+
+Let $v$ be a real radial minimizer and set $z=\ind_S B_1v$. The pair is stationary in the full real radial space $H^1_0(S)\times L^2(S)$ for
+\[
+ \mathcal L(v,z)=\norm{\nabla v}_2^2-\norm v_2^2+
+                  2\ip{B_1v}{z}-\norm z_2^2 .
+\]
+Indeed the maximum in $z$ gives $\mathcal E_1(v)$ and the zero minimum makes the Lagrange multiplier for the norm constraint zero. Write $\widehat v(\xi)=F(q^2)$ and $\widehat z(\xi)=G(q^2)$ with $q=|\xi|$. Both $F,G$ are entire, by evenness of the Fourier transforms on a line and compact support. They are real on the real axis. Form the entire function
+\[
+ P(w)=G(1-w^2)+w F(1-w^2).
+\]
+With $\sigma_{m-1}$ the surface area of the unit sphere, polar integration gives
+\begin{equation}\label{eq:split}
+ \frac{-\mathcal L(v,z)}{\sigma_{m-1}}=
+ \int_0^\infty k(1+k^2)^\nu\operatorname{Re}\big(P(ik)^2\big)\dd k
+ +\int_0^1 t(1-t^2)^\nu P(-t)^2\dd t .
+\end{equation}
+When $m=1$, radial means even and $\sigma_0=2$. In all cases $q^{m-1}\dd q=(q^2)^\nu q\dd q$. Above the cutoff set $q^2=1+k^2$ and use $G^2-k^2 F^2=\operatorname{Re}((G+ikF)^2)$. Below it set $q^2=1-t^2$ and use $(G-tF)^2$.
+
+\begin{lemma}\label{lem:pw}
+For the real radial pair $v,z$ above, there is a real $f\in H^{\nu+1/2}(\R)$ supported in $[-R,R]$ such that
+\[
+ P(w)=\int_{-R}^R e^{wr}f(r)\dd r\qquad(w\in\C).
+\]
+Moreover, each real $\eta\in C^\infty_c(-R,R)$ can replace $f$ in this formula to give the transform of an admissible variation of the pair.
+\end{lemma}
+\begin{proof}
+We use the support form of the Paley--Wiener theorem. An entire Fourier transform with a bound $C(1+|\zeta|)^N e^{b|\operatorname{Im}\zeta|}$ has inverse supported in the closed ball of radius $b$. For this direction, one may pair the inverse with a compactly supported smooth test in the region where $x\cdot e>b+\epsilon$ for a unit vector $e$, and move the inversion contour by $i\tau e$. Integration by parts in the test gives arbitrary real-frequency decay at the cost of a polynomial in $\tau$, with exponential factor $e^{-(b+\epsilon)\tau}$. The integral tends to zero. Such half-spaces cover the complement of the ball.
+
+Since $|\operatorname{Im}\sqrt{1-w^2}|\le|\operatorname{Re} w|$ by squaring, we have
+$|P(w)|\le C(1+|w|)e^{R|\operatorname{Re} w|}$. Apply the support result to $\widehat f(k)=(2\pi)^{-1/2}P(-ik)$. On the real $k$-axis,
+\[
+ |P(ik)|^2=G(1+k^2)^2+k^2F(1+k^2)^2.
+\]
+Integration with weight $k(1+k^2)^\nu$ for $k\ge1$ is finite by Plancherel for $z$ and $\nabla v$, and this weight is comparable to $(1+k^2)^{\nu+1/2}$ there. Boundedness on compact sets and conjugate symmetry now give the claimed real Sobolev function. Analytic continuation gives the formula for all $w$.
+
+Conversely, if $\supp\eta\subset[-b,b]$, $b<R$, take the variations of $G$ and $F$, at the argument $\zeta\cdot\zeta$, to be
+\[
+ \int\cosh(wr)\eta(r)\dd r,\qquad
+ \int\frac{\sinh(wr)}{w}\eta(r)\dd r,\qquad
+ w^2=1-\zeta\cdot\zeta .
+\]
+The dot product is bilinear. The even series in $w$ give entire functions of $\zeta\in\C^m$. Since
+\[
+ |\operatorname{Re} w|^2
+ =\tfrac12(|1-\zeta\cdot\zeta|+\operatorname{Re}(1-\zeta\cdot\zeta))
+ \le 1+|\operatorname{Im}\zeta|^2,
+\]
+both satisfy the support bound with radius $b$, using $\sinh(wr)/w=\int_0^r\cosh(wt)\dd t$. On real frequencies they are real and radial and decay faster than all powers by integration by parts. Their inverses are therefore smooth and supported in the closed ball of radius $b$.
+\end{proof}
+
+Define the real distribution on the line
+\begin{equation}\label{eq:kernel}
+ K_\nu(u)=
+ \int_0^\infty k(1+k^2)^\nu\cos(ku)\dd k+
+ \int_0^1 t(1-t^2)^\nu e^{-tu}\dd t .
+\end{equation}
+The first integral is interpreted on smooth compactly supported tests by taking the cosine transform first. The second is smooth. Polarizing \eqref{eq:split} against the variations of Lemma~\ref{lem:pw} gives $\ip{K_\nu}{f*\eta}=0$. The convolution is smooth and compactly supported. Equivalently,
+\begin{equation}\label{eq:stationary}
+ (K_\nu*\check f)(s)=0\quad(-R<s<R),\qquad \check f(s)=f(-s).
+\end{equation}
+The reflection occurs because the square in \eqref{eq:split} produces $s+r$ in the kernel. We show that this equation forces $f=0$. The odd part of $P$ would then imply $F=0$, contradicting the choice of $v$.
+
+\section{Even transverse dimensions and arcsine moments}\label{sec:even}
+
+Let $\nu\ge0$ be an integer, write $D$ for differentiation, and let $C=\pv(1/u)$. We claim
+\begin{equation}\label{eq:evenkernel}
+ K_\nu=D(1-D^2)^\nu(e^{-u}C).
+\end{equation}
+Indeed, the Abel limit of $\int_0^\infty e^{-\epsilon k}\sin(ku)\dd k=u/(\epsilon^2+u^2)$ is $C$. Also $e^{-u}C=C-\int_0^1 e^{-tu}\dd t$. Applying the indicated derivatives recovers both integrals of \eqref{eq:kernel} as distributions, including at zero.
+
+Put $g(s)=e^s f(-s)$ and $b=D^\nu g$. Denote by $H$ convolution with $C/\pi$. This is the Hilbert transform on the line, with symbol $-i\sgn(k)$. Pulling $e^{-s}$ out of the convolution in \eqref{eq:stationary} replaces $D$ by $D-1$ in \eqref{eq:evenkernel}. Since $1-(D-1)^2=D(2-D)$ we get
+\[
+ (D-1)(2-D)^\nu h=0\quad\hbox{on }(-R,R),\qquad h=Hb .
+\]
+In particular $h(s)=c e^s+e^{2s}p(s)$ there, where $\deg p<\nu$ and $p=0$ if $\nu=0$. This follows also for distributional solutions by solving successive first-order equations.
+
+We give the moment argument with the endpoint regularity explicit. Both $b$ and $h$ lie in $H^{1/2}(\R)\subset L^4(\R)$, by Lemma~\ref{lem:pw} and the Hilbert transform symbol. The exponential multiplying the reflected input can be cut off smoothly outside a neighborhood of its compact support. For example, H\"older applied to $(1+k^2)^{1/4}\widehat b$ and $(1+k^2)^{-1/4}$ gives $\widehat b\in L^{4/3}$, and Fourier interpolation gives the embedding. Set
+\[
+ A(x)=\frac{1}{\sqrt{R^2-x^2}}\quad\text{on }(-R,R),\qquad A=0\text{ elsewhere}.
+\]
+For $j\ge0$ define the polynomial
+\[
+ Q_j(s)=-\frac1\pi\sum_{i=0}^{j-1}s^{j-1-i}\int x^i A(x)\dd x .
+\]
+Then $Q_0=0$, and $Q_j$ has leading term $-s^{j-1}$ for $j\ge1$. We have
+\begin{equation}\label{eq:moment}
+ \int h(x)x^j A(x)\dd x=-\int_{-R}^R b(s)Q_j(s)\dd s .
+\end{equation}
+To see this, regularize $H$ by the odd kernel $u/(\pi(u^2+\epsilon^2))$. Its symbol is $-i\sgn(k)e^{-\epsilon |k|}$, so the regularizations of $h$ converge in $H^{1/2}$ and in $L^4$. This suffices on the left since $x^j A\in L^{4/3}$. On moving the kernel to the other factor by oddness, use
+\[
+ \frac{1}{\pi}\int\frac{x^j A(x)}{z-x}\dd x
+ =\frac{z^j}{\sqrt{z^2-R^2}}+Q_j(z),\qquad z=s+i\epsilon ,
+\]
+with the root asymptotic to $z$. The case $j=0$ follows by $x=R\cos\theta$ and the tangent half-angle substitution, and the rest by polynomial division. The real part tends to $Q_j(s)$ in the open interval. For $0<\epsilon\le1$ it is bounded there by a constant times $1+A(s)$ since $|z-R||z+R|\ge R^2-s^2$. This proves \eqref{eq:moment} by dominated convergence.
+
+The first $\nu$ moments of $b$ vanish by integration by parts on the line, since $g$ has compact support. Thus \eqref{eq:moment} annihilates $h$ against $x^j A$ for $0\le j\le\nu$. A nonzero $e^{-2s}h(s)=ce^{-s}+p(s)$ has at most $\nu$ distinct zeros in the interval by Rolle's theorem, differentiating $\nu$ times when $c\ne0$. A polynomial of degree at most $\nu$ with simple roots at the sign changes of $h$ and no other roots would give a nonzero integral of fixed sign, a contradiction. Therefore $h=0$ there. Now \eqref{eq:moment} for all $j\ge1$ makes $b$ orthogonal to every polynomial, hence zero by density. Compact support gives $g=0$ and $f=0$, as required.
+
+\section{Odd transverse dimensions and a one-sided convolution}\label{sec:odd}
+
+Here $L=\nu+1/2$ is a nonnegative integer, and $f\in H^L(\R)$. By \eqref{eq:kernel} we have $K_\nu=(1-D^2)^L K_{-1/2}$. The base kernel, reflected and divided by $\pi$, is
+\begin{equation}\label{eq:causal}
+ J(x):=\pi^{-1}K_{-1/2}(-x)
+ =\delta_0+\ind_{\{x>0\}}\frac2\pi\int_0^1
+                  \frac{t\sinh(tx)}{\sqrt{1-t^2}}\dd t .
+\end{equation}
+For $k>0$ the elementary substitution $t=\sin\theta$ followed by $\tan\theta$ gives
+\[
+ \frac{k}{\sqrt{1+k^2}}=\frac2\pi\int_0^1
+                 \frac{k^2}{k^2+t^2}\frac{\dd t}{\sqrt{1-t^2}} .
+\]
+In the cosine integral, $k^2/(k^2+t^2)$ yields $\pi\delta_0-(\pi t/2)e^{-t|x|}$ by Fourier inversion. The interchange on compact smooth tests is justified by the integrable cosine transform of the test and the bound one on the rational function. The low-frequency term of \eqref{eq:kernel} cancels the exponential tail on $x<0$ and gives \eqref{eq:causal} on $x>0$. The Laplace transform of $J$ is
+\begin{equation}\label{eq:lap}
+ 1+\frac2\pi\int_0^1\frac{t^2}{p^2-t^2}\frac{\dd t}{\sqrt{1-t^2}}
+ =\frac p{\sqrt{p^2-1}}\qquad(p>1)
+\end{equation}
+by the same substitutions.
+
+Write $T=2R$ and $u(x)=f(x-R)$, supported in $[0,T]$. Substituting $s=R-x$ in \eqref{eq:stationary} gives
+\[
+ U=(D^2-1)^L(J*u)=0\quad\text{on }(0,T).
+\]
+For $L=0$ this forces $u=0$ there. Indeed the tail of $J$ in \eqref{eq:causal} is bounded on $[0,T]$, so $|u(x)|\le C_T\int_0^x|u(y)|\dd y$ almost everywhere. This is the even sector of the one-dimensional interval.
+
+Suppose $L\ge1$. The support of $U$ is in $[0,\infty)$ and $U$ lies locally in $H^{-L}$ since $J*u$ is locally in $H^L$ (truncate the locally integrable tail before convolving on any compact interval). Consequently
+\begin{equation}\label{eq:point}
+ U=\sum_{a=0}^{L-1}c_a D^a\delta_0+U_T,\qquad \supp U_T\subset[T,\infty).
+\end{equation}
+Indeed, localizing near zero gives a distribution supported at one point, hence a finite sum of delta derivatives. Its Fourier polynomial must have degree less than $L$ for the $H^{-L}$ norm to be finite.
+
+Define functions supported on the positive half-line by
+\[
+ \phi_\pm(x)=\frac{e^{\pm x} x^{L-3/2}}{\Gamma(L-1/2)}
+ \quad (x>0),\qquad \phi_\pm(x)=0\quad (x\le0),
+ \qquad g=\phi_+*\ind_{(0,\infty)}*\phi_- .
+\]
+The Laplace transform of $g$ is $1/[p(p^2-1)^{L-1/2}]$. Thus $g*(D^2-1)^LJ=\delta_0$ by \eqref{eq:lap}. These convolutions are well defined by support on the right half-line. The transform identity determines them uniquely by analytic continuation and Fourier inversion after exponential damping. Convolution of \eqref{eq:point} with $g$ yields
+\[
+ u=\sum_{a=0}^{L-1} c_a g^{(a)}\quad\text{on }(0,T).
+\]
+Since $u\in H^L(\R)$ vanishes to the right of $T$, its continuous derivatives of orders $0,\dots,L-1$ vanish at $T$. It remains to prove the following determinant assertion.
+
+\begin{lemma}\label{lem:det}
+For $L\ge1$ and $T>0$,
+\[
+ (-1)^{L(L-1)/2}\det[g^{(a+b)}(T)]_{a,b=0}^{L-1}>0 .
+\]
+\end{lemma}
+\begin{proof}
+Move $a$ derivatives to $\phi_+$ and $b$ to $\phi_-$. The smallest resulting power at zero is $-1/2$, and all earlier powers are positive when a further derivative is taken. Thus no boundary distributions appear, and
+\[
+ g^{(a+b)}(T)=\int_0^T\int_0^T\phi_+^{(a)}(T-x)
+                  \ind_{\{x>y\}}\,\phi_-^{(b)}(y)\dd y\dd x .
+\]
+These expressions are continuous for $T>0$ by rescaling the variables by $T$ and using integrable endpoint bounds. Expand the determinant and symmetrize in each set of variables (the continuous Cauchy--Binet identity). The result is the integral over $0<x_1<\dots<x_L<T$ and $0<y_1<\dots<y_L<T$ of
+\[
+ \det[\phi_+^{(a)}(T-x_i)]_{a,i}
+ \det[\ind_{\{x_i>y_j\}}]_{i,j}
+ \det[\phi_-^{(b)}(y_j)]_{j,b}.
+\]
+Here $i,j$ run from $1$ to $L$ and $a,b$ from $0$ to $L-1$. Each expanded term is absolutely integrable. The middle determinant vanishes unless its nested rows contain exactly $1,\dots,L$ ones in order. It equals one on $0<y_1<x_1<\dots<y_L<x_L<T$.
+
+For $t>0$, the ratio $\phi_\pm^{(a)}(t)/\phi_\pm(t)$ is a polynomial of degree $a$ in $1/t$ with positive leading coefficient $\prod_{j=0}^{a-1}(L-3/2-j)$. Hence, after removing positive factors, the outer determinants are Vandermonde determinants in $1/(T-x_i)$ and $1/y_j$. The former variables increase, the latter decrease. The product has the asserted sign wherever the middle determinant is one.
+\end{proof}
+
+The traces at $T$ now force all $c_a=0$. Thus $u$ vanishes almost everywhere, which finishes the proof of Theorem~\ref{th:ball}.
+
+\section{From sections to the strict counting bound}\label{sec:count}
+
+The phase count and its proof below follow Blanchi \cite[Lemma~4]{B}. We also use his regularization of the matrix, Fourier approximation, trace estimate and compactness argument \cite[pp.~4--5, following Lemma~4 and in the proof of Proposition~5]{B}. To retain strictness on an unbounded set we first secure a positive margin on a finite-dimensional space, then restrict the output to a bounded box.
+
+\begin{lemma}\label{lem:phase}
+Let $I$ be a bounded interval and let $G$ be a bounded measurable real symmetric $r\times r$ matrix on $I$ with $G\ge\epsilon I_r$ for some $\epsilon>0$. If a subspace of $H^1_0(I;\R^r)$ satisfies
+\[
+ \int_I W'{}^T G^{-1}W'\dd x\le \int_I W^T G W\dd x
+\]
+for all its elements, its dimension is at most $\pi^{-1}\int_I\tr G\dd x$.
+\end{lemma}
+\begin{proof}
+The compact embedding into $L^2$ and the variational principle bound the dimension by the number, with multiplicity, of $s\in(0,1]$ for which
+$-(G^{-1}W')'=s^2GW$ has a Dirichlet solution other than zero. Put $Z=G^{-1}W'/s$. Then $Z+iW$ evolves by $U'=isGU$, where the fundamental matrix $U$ starts at the identity. Write $V(s)$ for its terminal value. Both $U$ and $V$ are unitary and analytic in real $s$, by the equation and the iterated integral series. For real initial data $z=Z(\inf I)$ the terminal condition means $Vz$ is real, equivalently $V^TVz=z$. Indeed $V^T\overline V=I_r$. The eigenspace of the symmetric unitary $V^TV$ at one is invariant under conjugation, so its complex dimension is the real multiplicity required.
+
+Differentiation in $s$ gives
+\[
+ -iV^*\partial_s V=\int_I U(x,s)^*G(x)U(x,s)\dd x>0 .
+\]
+The same positivity holds for $V^T$, since its generator is the transpose of $-i(\partial_s V)V^*$, and then for $V^TV$ by the product rule. Thus the eigenangles of $V^TV$ lift from zero to strictly increasing functions of $s$. For detail, locally choose a logarithm off a cut avoiding the spectrum. Rellich's theorem for analytic Hermitian matrices gives local analytic angles and orthonormal eigenvectors. Differentiation along an eigenvector gives the expectation of the positive generator as angle derivative, including at coincidences. Match the branches on successive intervals, adding multiples of $2\pi$ for continuity. Their sum at $s=1$ is $2\int_I\tr G\dd x$ by the determinant equation. Each return to one costs $2\pi$ of this sum, which proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Scale $\Omega$ by $\sqrt E$ to reduce to $E=1$. The Dirichlet embedding is compact even for unbounded $\Omega$ of finite measure. Indeed, the zero extensions of a bounded set in $H^1_0$ are bounded in some $L^p$, $p>2$, by Sobolev embedding. H\"older's inequality gives uniformly small $L^2$ tails, and local compactness applies. Put $M=N_\Omega(1)$. The result is immediate if $M=0$. Otherwise take the span of the real eigenfunctions with eigenvalues at most one.
+
+For any nonzero $u$ in this space, the variational inequality and Theorem~\ref{th:ball} give
+\begin{equation}\label{eq:margin}
+ \norm{\partial_x u}_2^2
+ \le \norm u_2^2-\norm{\nabla_y u}_2^2
+ < \norm{\ind_\Omega B_1u}_2^2 ,
+\end{equation}
+where $B_1$ acts in $y$. Indeed $u(x,\cdot)\in H^1_0(S_x)$ almost everywhere since approximation in $H^1_0(\Omega)$ by functions in $C_c^\infty(\Omega)$ gives convergence in $L^2_x H^1_y$ after zero extension, hence convergence in $H^1_y$ for almost every $x$ along a subsequence. A set of heights of positive measure has nonzero slices of $u$.
+
+The strict comparison of the two outer norms in \eqref{eq:margin} persists on an $M$-dimensional subspace $X\subset C^\infty_c(\Omega)$ by compactness of the unit sphere in the spectral space and approximation of a basis in $H^1$. Choose a bounded interval $I$ and a bounded box $Y$ containing all these supports in $I\times Y$. Enlarge $Y$ so that $\norm{\ind_{\Omega\cap(I\times Y)}B_1u}_2>\norm{\partial_x u}_2$ still holds on $X\setminus\{0\}$. This uses only $L^2$ convergence for a finite basis and the fact that $B_1$ does not enlarge $x$-support.
+
+As in \cite[proof of Proposition~5]{B}, approximate the convolution kernel uniformly on $Y-Y$ by a finite sum $\sum_j a_j\cos(q_j\cdot(y-y'))$ with $a_j>0$ and
+\[
+ \sum_j a_j=b=(2\pi)^{-(d-1)}\int_{\R^{d-1}}m_1(\xi)\dd\xi
+ =\frac{\pi\omega_d}{(2\pi)^d}.
+\]
+Partition the frequency ball finely and use the exact masses of its cells. The last equality integrates the upper hemisphere height over its base. Put $F(y)=(\sqrt{a_j}\cos(q_j\cdot y),\sqrt{a_j}\sin(q_j\cdot y))_j$ as a column of length $r$ and set
+\[
+ W(x)=\int_Y F(y)u(x,y)\dd y,\qquad
+ G(x)=\int_{S_x\cap Y}F(y)F(y)^T\dd y.
+\]
+The approximate output is $F(y)^TW(x)$, and a kernel error $\delta$ costs at most $\delta |Y|\norm u_2$ in $L^2(I\times Y)$. Thus by choosing the approximation sufficiently fine and using the finite-dimensional strict margin, there is a $\gamma>1$ such that
+\[
+ \int_I W^TGW\dd x \ge \gamma^2\norm{\partial_x u}_2^2\qquad(u\in X).
+\]
+Thus $u\mapsto W\in H^1_0(I;\R^r)$ is injective, since $W=0$ forces $\partial_x u=0$ and $u$ has compact support. For each $v\in\R^r$, Cauchy--Schwarz gives $|v^TW'|^2\le(v^TGv)\norm{\partial_x u(x,\cdot)}_2^2$ since the derivative vanishes off the section. Apply Lemma~\ref{lem:phase} to $G_\epsilon=G/\gamma+\epsilon I_r$. By the last pointwise bound and duality,
+\[
+ \int_I W'{}^TG_\epsilon^{-1}W'\dd x
+ \le \gamma\norm{\partial_x u}_2^2\le\int_I W^T G_\epsilon W\dd x .
+\]
+With the box, rank and $\gamma$ now fixed, letting $\epsilon\downarrow0$ and using $\tr G=b|S_x\cap Y|$ proves
+\[
+ M\le\frac{b}{\pi\gamma}|\Omega\cap(I\times Y)|
+ <\frac{\omega_d}{(2\pi)^d}|\Omega|.
+\]
+This proves the strict bound, including eigenvalues at the cutoff.
+\end{proof}
+
+The counting step uses the ball assumption only in \eqref{eq:margin}. Whether \eqref{eq:energy} holds for every bounded convex section in higher transverse dimensions remains a separate question.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{B} L. Blanchi, \emph{Lower bounds for Dirichlet eigenvalues by transverse Fourier multipliers}, \href{https://hexagonmath.org/2612.03994v2}{Hexagon 2612.03994v2} (2026).
+\bibitem{FLPS} N. Filonov, M. Levitin, I. Polterovich and D. A. Sher, \emph{P\'olya's conjecture for Euclidean balls}, Invent. Math. \textbf{234} (2023), 129--169.
+\bibitem{P} G. P\'olya, \emph{On the eigenvalues of vibrating membranes}, Proc. London Math. Soc. (3) \textbf{11} (1961), 419--433.
+\bibitem{TW} Q. Tang and Z. Wang, \emph{Strict Dirichlet P\'olya inequality for simply connected planar domains}, \href{https://arxiv.org/abs/2610.13139v1}{arXiv:2610.13139v1} (2026).
+\end{thebibliography}
+\end{document}

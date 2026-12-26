@@ -1,0 +1,24 @@
+# Pólya's (1954) Drum Conjecture Holds for Every Solid Stacked from Round Disks, Including Every 3D Ellipsoid
+
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v1` (2026-12-26)  
+**Permanent record:** https://mathpreprints.org/CSDQB.DKBWF  
+**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25649531  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25649530
+
+## Abstract
+
+Pólya's conjecture (1954) says that the number of Dirichlet eigenvalues of the Laplacian up to any energy is at most the leading term of Weyl's law. We prove this, with strict inequality at every positive energy and in every dimension d ≥ 2, for open sets of finite positive volume whose sections perpendicular to one fixed direction are single open balls or empty at almost every height. Both the centers and the radii may vary with the height. This includes every open ellipsoid in three dimensions, even with three different axes, and every open solid of revolution of finite positive volume with filled ball sections. Among the cases known before are tiling domains, Euclidean balls and bounded simply connected planar domains. We follow the transverse counting argument of Blanchi. The new step is the sharp estimate that it needs on balls, a strict inequality for the Fourier multiplier (a² − |ξ|²)₊^(1/2) restricted to a ball. To prove it we convert a pair of radial functions into one function on an interval. For even transverse dimension d − 1, the resulting equation imposes incompatible moments on a finite Hilbert transform. For odd transverse dimension, a one-sided convolution leads to an invertible matrix of endpoint derivatives or, for the even functions on a one-dimensional section, directly to uniqueness.
+
+## Contents
+
+- `paper/polya_ball_sections_v1.pdf`: the paper (v1, 8 pages).
+- `paper/polya_ball_sections_v1.tex`: its LaTeX source.
+- `SHA256SUMS`: checksums of the files.
+
+## License
+
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+
+<!-- TIMESTAMP_PROOFS_START -->
+<!-- TIMESTAMP_PROOFS_END -->
