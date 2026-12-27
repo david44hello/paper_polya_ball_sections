@@ -41,7 +41,7 @@
 \title[Pólya's Conjecture for Sets with Parallel Ball Sections]{P\'olya's (1954) Drum Conjecture Holds for Every Solid Stacked from Round Disks, Including Every 3D Ellipsoid}
 \author{Dave Goel}
 \subjclass[2020]{Primary 35P15; Secondary 35P20, 42B15, 44A15}
-\keywords{Dirichlet Laplacian, Pólya's conjecture, eigenvalue counting function, Weyl's law, ellipsoid, Fourier multiplier, finite Hilbert transform, convex bodies, linear stretching, two-term Weyl law, convex polytopes}
+\keywords{Dirichlet Laplacian, Pólya's conjecture, eigenvalue counting function, Weyl's law, ellipsoid, Fourier multiplier, finite Hilbert transform, convex bodies, linear stretching, two-term Weyl law, convex polytopes, Cartesian products}
 
 \newcommand{\dist}{\operatorname{dist}}
 
@@ -68,21 +68,24 @@ Here length is measured relative to the smallest singular value of the map.
 Combining the two arguments covers every invertible linear image of a sufficiently small smooth perturbation of the three-dimensional ball.
 We prove two-term Weyl laws for stretched compact smooth families, and uniformly as frequency times inradius grows for ellipsoids and for convex polytopes with a bounded number of facets.
 In three dimensions one index threshold gives strict inequality for all higher eigenvalues of all convex polytopes with a prescribed bound on the number of facets, including all tetrahedra however thin.
-The stretch and index thresholds are qualitative.\footnotemark[2]
+We prove strict inequality at every positive energy also for every Cartesian product of at least 16 open sets of finite positive volume, in arbitrary positive dimensions and without any assumption on their shapes or eigenvalues.
+For a product of two such sets the strict bound holds once the first is shrunk below an explicit size, if the second has dimension at least two and the integral of the perimeters of its parallel sections in one direction is finite.
+The stretch and index thresholds of the stretching and polytope results are qualitative, whereas this two-factor product threshold is explicit.\footnotemark[2]
 \end{abstract}
 \footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/CSDQB.DKBWF}{mathpreprints.org/CSDQB.DKBWF} and \href{https://github.com/david44hello/paper_polya_ball_sections/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
 \item \textbf{2026-12-26, 07:45 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25649531}{doi:10.5281/zenodo.25649531} (latest \href{https://doi.org/10.5281/zenodo.25649530}{25649530}) \textperiodcentered{} \href{https://github.com/david44hello/paper_polya_ball_sections/tree/v1}{GitHub v1}
 \item \textbf{2026-12-26, 09:30 UTC} --- Part~A, first posted as \emph{Every Smooth Convex 3D Body Obeys P\'olya's (1954) Drum Conjecture Once Stretched Far Enough}: \href{https://doi.org/10.5281/zenodo.25652340}{doi:10.5281/zenodo.25652340} \textperiodcentered{} \href{https://github.com/david44hello/paper_polya_stretched_convex_bodies/tree/v1}{GitHub}
 \item \textbf{2026-12-26, 21:08 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25667559}{doi:10.5281/zenodo.25667559} \textperiodcentered{} \href{https://github.com/david44hello/paper_polya_ball_sections/tree/v2}{GitHub v2}
+\item \textbf{2026-12-27, 07:30 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25678648}{doi:10.5281/zenodo.25678648} \textperiodcentered{} \href{https://github.com/david44hello/paper_polya_ball_sections/tree/v3}{GitHub v3}
 \end{itemize}}
-\footnotetext[2]{Lean formalization forthcoming.}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_polya_ball_sections/tree/main/lean}}
 \setcounter{footnote}{2}
 
 \section{Introduction}
 
 \paragraph{Main results.}
-We prove that the number of Dirichlet eigenvalues up to any positive energy lies strictly below the leading term of Weyl's law in two settings.
+We prove that the number of Dirichlet eigenvalues up to any positive energy lies strictly below the leading term of Weyl's law in three settings.
 
 \noindent\textit{I. Round sections.}
 If almost every section perpendicular to one direction is an open ball or empty, the bound holds in every dimension $d\ge2$ for open sets of finite positive volume (Theorem~\ref{th:main}).
@@ -96,13 +99,21 @@ In general dimension Theorem~\ref{B:th:equiv} reduces the corresponding question
 At a given energy, the sum in that bound adds the square roots of the differences between the energy and each lower eigenvalue of the section.
 Theorem~\ref{B:th:poly} gives a uniform two-term Weyl law for convex polytopes with a bounded number of facets.
 In three dimensions a single index threshold for each such facet bound gives strict inequality above that index for all these polytopes, including all tetrahedra however thin.
-The proofs give no explicit stretch or index thresholds.
+The proofs in I and II give no explicit stretch or index thresholds.
 
-The two arguments meet in Corollary~\ref{B:cor:stable}.
+The first two arguments meet in Corollary~\ref{B:cor:stable}.
 Every invertible linear image of a sufficiently small smooth perturbation of the three-dimensional ball satisfies the strict bound.
 As the stretch grows, we use averages over the sections at bounded frequencies and the second term of Weyl's law at high frequencies.
 For maps with smallest singular value one and bounded largest singular value, the images approach ellipsoids as the perturbation tends to zero.
 At each fixed positive energy the strict inequality on the ellipsoid leaves room for a small change of shape.
+
+\noindent\textit{III. Cartesian products.}
+The bound holds for every Cartesian product of at least 16 open sets of finite positive volume, in arbitrary positive dimensions (Theorem~\ref{N:th:many}).
+The factors may have different shapes, dimensions and scales, and they may be disconnected or unbounded.
+In particular it holds for the product of 16 or more copies of any one such set.
+We do not claim that 16 is the smallest such number.
+For two factors the bound holds when the first is thin enough. The condition is explicit, and the second factor needs dimension at least two with the integral of the perimeters of its parallel sections in one direction finite (Theorem~\ref{N:th:thin}).
+These results are in Part~B, whose numbers carry the letter~B and which was added in version~3.
 
 Part~A, whose numbers carry the letter A, contains the results of \emph{Every Smooth Convex 3D Body Obeys P\'olya's (1954) Drum Conjecture Once Stretched Far Enough} (first posted December 26, 2026), which this paper replaces.
 
@@ -155,6 +166,10 @@ The coefficient of the last term in \eqref{eq:energy} cannot be decreased unifor
 During the preparation and submission of this manuscript, we learned that Perreault \cite{Per3,Per4,PerO3,PerO4} had also proved P\'olya's bound for spheroids, the ellipsoids whose axes are all equal except one, in dimensions three and four. We found our proof independently. It follows a different route and goes much further. This paper proves the bound for every ellipsoid in dimension three, and in every dimension for every solid stacked from round balls. All the spheroids above are among these solids.
 
 In detail, Perreault proves the non-strict Dirichlet P\'olya inequality for every prolate spheroid \cite{Per3,Per4} and for every oblate one \cite{PerO3,PerO4}, by separating variables in spheroidal coordinates and completing the proofs with certified numerical estimates. Theorem~\ref{th:main} gives the strict inequality at every positive energy, in every dimension from two up, for every open set of finite positive volume for which almost every section perpendicular to one fixed direction is empty or a single ball. Corollary~\ref{cor:ell} applies it to ellipsoids whose three axes may all have different lengths. Our proof uses a Fourier multiplier on each of the balls and a phase count, and no computer-assisted estimates.
+
+During the preparation and submission of Part~B, we learned that Perreault \cite{NPer}, and later Wu and Peng \cite{NWP}, had also proved P\'olya's bound for high Cartesian powers of a fixed set. Our proof uses none of their results and follows a different route. For Dirichlet eigenvalues our theorem goes much further. Sixteen factors suffice for every set, the factors need not be copies of one another, and nothing is assumed about their boundaries.
+
+In detail, Perreault \cite[Theorem~2 and Corollary~2]{NPer} considers a bounded open set with Lipschitz boundary in dimension $d\ge2$, and assumes that at every energy $E$ its Dirichlet count exceeds the Weyl term by at most a constant times $E^{(d-1)/2}$. Then all sufficiently high Cartesian powers of the set satisfy the non-strict Dirichlet inequality at every energy. The same holds for the product of such a power with one further bounded open set. Wu and Peng \cite[Corollary~4.2]{NWP} show that every bounded open set with Lipschitz boundary in these dimensions satisfies this assumption. They also deduce the Neumann inequality for high powers from another theorem of Perreault. In both papers the number of factors needed may depend on the set, and neither computes it. Theorem~\ref{N:th:many} gives the strict Dirichlet inequality for every product of at least 16 open sets of finite positive volume, together with a lower bound for the gap. The factors may be one-dimensional. We prove nothing about Neumann eigenvalues.
 
 \section{One function for the two variations}\label{sec:variation}
 
@@ -1370,6 +1385,515 @@ bound \eqref{B:eq:polygap} gives $N_D(k)<j$, hence $\lambda_j(D)>k^2$.
 This proves the uniform index assertion.
 \end{proof}
 
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{Part B. Cartesian products}
+{\centering\Large\bfseries Part B. Cartesian products\par}\bigskip
+\setcounter{section}{0}\setcounter{theorem}{0}\setcounter{equation}{0}
+\renewcommand{\thesection}{B\arabic{section}}\renewcommand{\theHsection}{B\arabic{section}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\polya}{P\'olya}
+\newcommand{\ee}{\mathrm e}
+
+\section{Counting on Cartesian products}
+
+In Part~B the argument of $N_U$ is again the energy, as in Sections~1--5. The frequency is $k$, so the energy is $k^2$. We allow open factors of finite positive volume without boundedness or regularity.
+
+For a nonempty open set $U\subset\R^d$ of finite volume, let $\lambda_j(U)$ denote the eigenvalues of the Dirichlet Laplacian $H_U$, in increasing order with multiplicity. Put
+\[
+ N_U(t)=\#\{j:\lambda_j(U)\le t\},\qquad
+ L_{\gamma,d}=\frac{\Gamma(1+\gamma)}{(4\pi)^{d/2}\Gamma(1+\gamma+d/2)},
+ \qquad L_d=L_{0,d}.
+\]
+The form domain is $H^1_0(U)$. Compactness into $L^2(U)$ follows by local Rellich and the uniform smallness of the $L^2$ tails using Sobolev embedding into some $L^a$ with $a>2$. All eigenvalues are positive, since a zero-energy function extends by zero to a constant in $L^2(\R^d)$. The Dirichlet conjecture of \polya\ asks for $N_U(k^2)\le L_d |U| k^d$ at every $k>0$. Write
+\[
+ E_0(U,k)=|U|-\frac{N_U(k^2)}{L_d k^d},\qquad
+ E_\gamma(U,k)=|U|-\frac{\sum_j(k^2-\lambda_j(U))_+^\gamma}
+                            {L_{\gamma,d}k^{d+2\gamma}}\quad(\gamma>0).
+\]
+For $s>0$ define
+\[
+ D_U(s)=\min_{v\in H^1_0(U)}
+       \int_U(|1-v|^2+s|\nabla v|^2)
+      =|U|-\langle\1,(I+sH_U)^{-1}\1\rangle .
+\]
+Here $\1$ is constant one on $U$. The minimizer is the resolvent applied to $\1$ by the weak equation. Thus $D_U(s)$ is the expected heat content lost at an exponential time of mean $s$, by integrating the Dirichlet heat semigroup. It is strictly positive.
+
+\begin{theorem}\label{N:th:many}
+Let $U=\prod_{i=1}^n U_i$, where $U_i\subset\R^{d_i}$ is open of finite positive volume and $d_i\ge1$. Put $d=\sum_i d_i$. If $n\ge16$, then at every frequency $k>0$,
+\[
+ E_0(U,k)\ge \frac{1}{1000}\, D_U\left(\frac{d}{12k^2}\right)>0.
+\]
+\end{theorem}
+
+The sets may have different shapes, dimensions and scales. For example they can be copies of the same arbitrary finite-volume open set at independently chosen scales. The bound includes disconnected and unbounded factors. The number 16 is sufficient. We do not claim it is optimal.
+
+For two factors Laptev \cite[Theorem 2.8]{NLaptev} proved the conjectured bound when one factor of dimension at least two satisfies it and the other has finite volume. The usual argument sums over the second factor and applies the sharp Riesz inequality at order at least one. For quantitative refinements, Larson \cite[Corollary 1.2]{NLarson} treats a convex factor with a \polya\ factor of dimension at least three, and Jiang and Lin \cite[Theorem 2.3]{NJL} treat a one-dimensional factor with a \polya\ factor. We give a remainder in both factors and a stability result. Our second theorem also specifies what one would have to control in a search for a counterexample with few factors.
+
+\begin{theorem}\label{N:th:two}
+Let $A\subset\R^p$ and $B\subset\R^q$ be open of finite positive volumes, $p\ge2,\ q\ge1$. For $k>0$ write $d=p+q$, $s=d/(12k^2)$ and
+\[
+ X=|B|D_A(s),\qquad Y=|A|D_B(s).
+\]
+If $E_0(A,u)\ge0$ for $0<u\le k$, then $E_0(A\times B,k)\ge(X+Y)/17$. More generally
+\begin{equation}\label{N:near}
+ E_0(A,u)\ge-\frac{E_1(A,u)}{2000}\quad(0<u\le k)
+ \quad\Longrightarrow\quad
+ E_0(A\times B,k)\ge\frac{X+Y}{24}.
+\end{equation}
+If $q\ge2$, without any spectral hypothesis,
+\[
+ E_0(A\times B,k)\ge\max\{X-15Y,\,Y-15X\}.
+\]
+\end{theorem}
+
+The two quantities satisfy $\max(X,Y)\le D_{A\times B}(s)\le X+Y$ by multiplication of the fractions of heat remaining at each time. Thus, in the classes giving strict positivity in Theorems~\ref{N:th:many} and~\ref{N:th:two}, the loss controls the deficit from below with an absolute constant. For the last estimate of Theorem~\ref{N:th:two}, if $X\ge15Y$ then Proposition~\ref{N:prop:balance} gives $E_0(A\times B,k)\ge X-14.9Y\ge X/150\ge D_{A\times B}(s)/160$. The case $Y\ge15X$ follows by exchanging the factors. The reverse bound with factor 32 holds on every open set of finite volume by \cite[Corollary 8.3]{NMeans}.
+
+He and Wang \cite[Theorems 1.1 and 1.2]{HW} prove Dirichlet and Neumann inequalities for sufficiently thin products. Here we use the numbering of \href{https://arxiv.org/abs/2402.12093v3}{arXiv:2402.12093v3}. Their preprint treats bounded domains with a Lipschitz thin factor of dimension at least two or a thin interval, and a piecewise smooth second factor. Their Remarks~3.1 and~7.2 discuss explicit scales in special cases. For a one-dimensional first factor and a second factor of finite perimeter, \cite[Corollary B9.2]{NPhase} already gives the strict Dirichlet bound after sufficient contraction, by taking the axis of the first factor. For Dirichlet eigenvalues we give an explicit sufficient scale without regularity of the thin factor.
+
+Write $\omega_p$ for the volume of the unit ball in $\R^p$ and
+\[
+ h(A)=\inf_{0\ne f\in C_c^\infty(A)}
+            \frac{\int_A|\nabla f|}{\int_A |f|}.
+\]
+For a unit vector $e\in\R^q$ let $P_e(B)$ be the integral over heights of the distributional perimeters, in $e^\perp$, of $\{y\in e^\perp:y+te\in B\}$. These perimeters are measurable by the divergence definition using a countable dense test family.
+
+\begin{theorem}\label{N:th:thin}
+Let $A\subset\R^p$ and $B\subset\R^q$ be open of finite positive volumes, $p\ge1$, $q\ge2$. If for some $e$ as above
+\[
+                 h(A)\ge 32 P_e(B)/|B|,
+\]
+then at every $k>0$,
+\[
+         E_0(A\times B,k)\ge \frac{|B|}{8}D_A\left(\frac{p+q}{12k^2}\right)>0.
+\]
+In particular the conclusion applies with $A$ replaced throughout by $aA$ whenever $P_e(B)<\infty$ and
+\[
+             0<a\le p\left(\frac{\omega_p}{|A|}\right)^{1/p}
+                            \frac{|B|}{32 P_e(B)} .
+\]
+\end{theorem}
+
+This includes every bounded open $B$ with almost all these sections convex or empty, since convex sections have perimeter bounded by that of a common enclosing ball in $e^\perp$. The full perimeter may be infinite, for example for infinitely many disjoint parallel slabs with a common bounded convex base, positive gaps and summable lengths. We give no Neumann estimate.
+
+The main idea of Theorem~\ref{N:th:many} is to select the factor losing the smallest fraction of its heat content at one time scale determined by the \emph{total} dimension. Separation turns the remaining factors into a Riesz mean. We keep the fraction of heat remaining there in both moments needed to charge the single-factor error. This matters even when the total loss is close to the volume.
+
+\section{One factor at the time scale of the product}
+
+We use estimates of \cite{NMeans}. First, for $V\subset\R^b$ open of finite positive volume, $\gamma\ge1$, $u,r>0$ and $s_\gamma=(b+2\gamma)/(12u^2)$, Theorem 3.2 there gives
+\begin{equation}\label{N:heat}
+       D_V(s_\gamma)\le E_\gamma(V,u)
+                    \le (1+6s_\gamma/r)D_V(r).
+\end{equation}
+
+\section{A transverse Fourier estimate}
+
+We refine the estimate in \cite[(4.6)]{NMeans}. Its phase method goes back to Blanchi \cite[Lemma 4 and Proposition 5]{B} via \cite[Proposition 2.3, Lemma A3.1 and the proof of (B2.1)]{NPhase}. The argument below uses the same phase inequality, commutator and joint restriction of the trial space as Section 4 of \cite{NMeans}. We change the coefficients of the joint restriction and keep the inverse of the kinetic matrix in the positive index. This compensates part of the trace cost of the kinetic change.
+
+We use unitary Fourier transforms with phase $-\xi\cdot x$. For $n\ge1$, $p,z\in\R^n$ put
+\[
+ f(p)=\sqrt{(1-|p|^2)_+},\quad \delta(p)=|1-|p|^2|,\qquad
+ J_n=\int_{\R^n} f(p)\dd p=(2\pi)^n\pi L_{n+1}.
+\]
+Let $I_-(z),I_+(z)$ be the integrals of $|f(p+z)-f(p)|^2/\sqrt{\delta(p)}$ over $|p|<1$, $|p|>1$, respectively, and $I_0(z)=\int_{|p+z|>1}f(p)\dd p$. Define
+\[
+         W_n(z)=\tfrac52 I_-(z)-\tfrac32 I_0(z)+\tfrac{5\pi}{3\sqrt 2}I_+(z).
+\]
+These functions are bounded and continuous by local integrability at the sphere, dominated convergence on bounded displacement sets and the compact support of $f$. Also $I_-\ge I_0$.
+
+\begin{lemma}\label{N:weighted}
+For every open $B\subset\R^q$ of finite positive volume, $q=n+1\ge2$, and every axis with perpendicular frequency projection $\xi_\perp$, we have at each $t>0$
+\[
+ -E_0(B,\sqrt t)\le\int_{\R^q}
+              \frac{W_n(\xi_\perp/\sqrt t)}{J_n}|\widehat{\1_B}(\xi)|^2\dd\xi .
+\]
+\end{lemma}
+
+\begin{proof}
+Work first at energy one on bounded $B$. Take a finite real space of compact smooth Dirichlet trials strictly negative for energy minus mass. In the axial variable $a$ subdivide an enclosing interval into pieces shorter than half the common support margin. Use on each piece $I$ the transverse section $S$ at a representative height, so the trials throughout the closed piece have support inside $S$ with margin.
+
+Let $\chi=\1_S$, $J$ be restriction to $S$, and $J^*$ zero extension. On $\R^n$ let $F$ be the multiplier $f$, $P$ the projection to the frequency unit ball, $M=1-P$, $C=[F,\chi]$, and let $T=JFJ^*$. Write $\delta(D)$ for the multiplier $\delta(p)$. The positive trace class operator $T$ has trace $\pi L_q |S|$ by plane-wave integration. In the joint estimate of \cite[Section 4]{NMeans} impose
+\[
+  \frac53\sum_I\int_I\|CMu\|^2\dd a
+        \le \tfrac12\|M\partial_a u\|^2+\|\delta(D)^{1/2}Mu\|^2
+\]
+on the original zero-extended inputs. The codimension multiplied by $\pi$ is bounded by
+\[
+ \sum_I\frac{|I|}{(2\pi)^n}
+               \int_{\R^n}\frac{5\pi}{3\sqrt2}I_+(z)|\widehat\chi(z)|^2\dd z .
+\]
+Indeed take the Fourier input $(\omega^2/2+\delta(p))^{1/2}\widehat u(\omega,p)$ on $|p|>1$, where $\omega$ is axial frequency. The map to the outputs $CMu$ on the pieces has kernel
+\[
+ \frac{\1_I(a)e^{ia\omega}}{\sqrt{2\pi}}\,
+ \frac{(f(p')-f(p))\widehat\chi(p'-p)}
+      {(2\pi)^{n/2}(\omega^2/2+\delta(p))^{1/2}} .
+\]
+For its squared Hilbert--Schmidt norm integrate in $\omega$ using $\int(\omega^2/2+\delta)^{-1}\dd\omega=\pi\sqrt2/\sqrt\delta$. Remove right singular directions with squared singular values above $3/5$. The spaces respect conjugation for real inputs. The kernel identity follows by frequency truncation and $L^2$ convergence.
+
+Use on each piece the modified form with kinetic matrix $K=I-JMJ^*/2$ and potential
+\[
+  L'[v]=\|v\|^2-\|\nabla v\|^2+\|\delta(D)^{1/2}Mv^0\|^2
+             -\tfrac53\|CMv^0\|^2,\qquad v^0=J^*v .
+\]
+Thus $\sum_I\int_I(K[\partial_a u]-L'[u])$ is strictly negative on nonzero retained trials. We have $K\ge I/2$. Since $Cv^0=(1-\chi)Fv^0$, $MCM=0$, and $MCPv^0=-MJ^*Tv$, splitting the two output projections gives
+\begin{equation}\label{N:output}
+ (L'-T^2)[v]\le\|MJ^*Tv\|^2+\tfrac52\|PCPv^0\|^2 .
+\end{equation}
+Indeed on the $P$ output use Young's inequality with coefficients $5/2$ and $5/3$.
+
+We recall the finite transfer used to derive \cite[(4.6)]{NMeans}. Interpolate the retained trials linearly on finer meshes, keeping their traces at the original cuts. Strict negativity and dimension persist by form continuity. Fix this mesh. Use finite transverse spaces $X\subset H^1_0(S)$ containing the nodal slices, and the spans of the original traces as junction spaces. With $i:X\to L^2(S)$ inclusion and subscript $X$ denoting compression, take
+\[
+      D_0=T_X+\rho I,\qquad \|(1-ii^*)T\|\le\rho,
+                         \qquad \rho\dim X\longrightarrow0 .
+\]
+To achieve this, adjoin arbitrarily accurate $L^2$ approximants to the leading $j$ eigenvectors of $T$ and take $\rho$ the maximum first omitted eigenvalue over the finite list plus $j^{-2}$. Trace summability gives the limit and $D_0^2\ge (T^2)_X$ by the squared norm of the omitted output. Empty spaces can be ignored.
+
+Change positions by $K_X^{1/2}$ and use metric $K_X^{-1/2}D_0K_X^{-1/2}$ in the finite phase bound of \cite[Section 4]{NMeans}. Its pullback to the physical traces is the same ambient $F$ plus $\rho I$ at both sides. The stationary endpoint form has the same pullback under the change of positions, so there is no switching cost. The bound for $\pi$ times the retained dimension is the sum over pieces of length times
+\begin{equation}\label{N:finite}
+ \operatorname{Tr}K_X^{-1}D_0+
+ \operatorname{Tr}\left[
+    D_0^{-1/2}\big((L')_X-D_0 K_X^{-1}D_0\big)D_0^{-1/2}\right]_+ .
+\end{equation}
+Indeed the index in the metric at parameter $s$ is by congruence the positive index of $(L')_X-D_0K_X^{-1}D_0-sD_0$. Integration over $s>0$ gives exactly the second term before any estimate of $K_X^{-1}$.
+
+Write $B_0=MJ^*i$, $S_0=(2I-B_0B_0^*)^{-1}$, $A=B_0D_0^{1/2}$. Then $0<S_0\le I$ and $K_X^{-1}=I+B_0^*S_0B_0$. The first term of \eqref{N:finite} is
+$\operatorname{Tr}D_0+\operatorname{Tr}A^*S_0 A$.
+By \eqref{N:output} the operator in square brackets is bounded above by
+\[
+   E^*E-A^*S_0 A+\tfrac52 Z^*Z,\quad
+      E=MJ^*TiD_0^{-1/2},\qquad Z=PCPJ^*iD_0^{-1/2}.
+\]
+Since $\|Ti-iD_0\|\le2\rho$ and $D_0\ge\rho I$, we have $\|E-A\|_{\rm HS}\le2\sqrt{\rho\dim X}$. Also $\|A\|_{\rm HS}^2\le\operatorname{Tr}D_0=O(1)$ for the fixed section. Thus replacing $E^*E$ by $A^*A$ costs $o(1)$ in trace norm. The resulting upper operator $A^*(I-S_0)A+\tfrac52 Z^*Z$ is nonnegative. By the variational characterization of the trace of the positive part its trace bounds the positive trace up to $o(1)$. Adding the first term of \eqref{N:finite} leaves at most
+\[
+           \operatorname{Tr}D_0+\|A\|_{\rm HS}^2+\tfrac52\|Z\|_{\rm HS}^2+o(1).
+\]
+The middle squared norm tends to $\operatorname{Tr}(JMJ^*T)$ by trace-norm convergence of the extended compressions. The last squared norm is at most $\|PCP\delta(D)^{-1/4}\|_{\rm HS}^2$ since $\delta(D)^{1/4}PJ^*iD_0^{-1/2}$ is contractive by $T_X\le D_0$. In the Fourier kernels these two contributions before the coefficient $5/2$ have weights $I_0$ and $I_--I_0$, respectively, against $(2\pi)^{-n}|\widehat\chi(z)|^2\dd z$. The first uses $\|M\chi F^{1/2}\|_{\rm HS}^2$ and the second the commutator kernel above.
+
+Together with the codimension this gives the stated $W_n$. Choose representatives before imposing conditions by the resulting measurable bound
+$\pi L_q|S|+(2\pi)^{-n}\int W_n|\widehat\chi|^2$ at most its piece average. Plancherel in the axial variable yields the claim for strict counts by density. Dilate for general $t$, exhaust unbounded sets by intersections with increasing balls using compact trials and $L^2$ convergence of indicators, and pass down in energy by bounded continuity of $W_n$ to include ties.
+\end{proof}
+
+Put $R_0=3/5$. Let $\rho$ be the sum of the pushforward of $8.6u^2\dd u$ on $0<u<R_0$ by $r=u^4$ and a point mass of size $4.9$ at $r=1/2$. Its mass and two moments are
+\begin{align*}
+ m&=\int \dd\rho=5.5192,\qquad
+ m_-=\int r^{-1/2}\dd\rho=8.6R_0+4.9\sqrt2<12.1,\\
+ m_+&=\int r^{1/2}\dd\rho=8.6R_0^5/5+4.9/\sqrt2<3.61 .
+\end{align*}
+All terminating decimals denote exact rationals.
+
+\begin{lemma}\label{N:scalar}
+For $x\ge0$,
+\[
+    \frac{W_1(x)}{\pi/2}\le \int\frac{x^2}{x^2+r}\dd\rho(r).
+\]
+\end{lemma}
+\begin{proof}
+Both sides vanish at zero. For $x\ge2$ one has $I_-=I_0=\pi/2$ and $I_+$ decreases by translating the integration variable. The right side increases there, so it suffices to reach $x=2$ by continuity from below. Consider $0<x<2$. Put
+\[
+ A(x)=\frac{(5/2)I_-(x)-(3/2)I_0(x)+(5\pi/2)x^2}
+                            {\sqrt2\,x^{3/2}} .
+\]
+We claim that $A$ has a power series in $x$ with nonnegative coefficients. In fact $I_0(x)=\int_0^x\sqrt{2r-r^2}\dd r$ has expansion
+$\sqrt2 x^{3/2}(2/3-x/10-\cdots)$ with all nonconstant coefficients in parentheses negative. Differentiating the formula for $I_-$ in the proof of \cite[(5.2)]{NMeans} gives
+\[
+ I_-'(x)=4\sqrt{2x-x^2}-2x\arccos(x-1),\qquad
+ I_-'''(x)=\sqrt2 x^{-3/2}(x-1)(1-x/2)^{-1/2}.
+\]
+The series of $(x-1)(1-x/2)^{-1/2}$ has constant term $-1$ and all further coefficients positive since the coefficients of $(1-x/2)^{-1/2}$ decrease. Integration gives $I_-+\pi x^2=\sqrt2 x^{3/2}(8/3+2x/5+\cdots)$ with all further coefficients positive, the quadratic term fixed by $I_-'$. Since $A(2)=21\pi/8$, positivity and continuity give
+\[
+ A(x)\le\frac{17}3+\frac{23}{20}x+
+       \frac14\left(\frac{21\pi}8-\frac{17}3-\frac{23}{10}\right)x^2 .
+\]
+For $0\le t\le2$, convexity gives $(1+t/2)^{-1/2}\le1-0.146t$. Hence
+\[
+ I_+(x)=\int_0^x\frac{(x-t)(2-x+t)}{\sqrt{2t+t^2}}\dd t
+ \le\frac{4\sqrt2}{3}x^{3/2}
+       \left(1-\frac{2x}5-0.146\left(\frac x5-\frac{2x^2}{35}\right)\right).
+\]
+Substitution using $3.14159<\pi<3.14160$ and $\sqrt2<1.41422$ gives
+\[
+ \frac{W_1(x)}{(\pi/2)x^{3/2}}\le 9.55-5\sqrt x-0.87x+0.101x^2 .
+\]
+Write $z=\sqrt x$, $v=z^4$ and $D(z)=9.55-5z-0.87z^2+0.101z^4$. We need only bound $z^3D(z)$ from above by the proposed integral.
+
+For $0<z\le1/2$, extending the density to $u>0$ gives $8.6\pi z^3/(2\sqrt2)>9.55 z^3$ by the beta integral. For $u\ge R_0$ use
+\[
+ (1+v/u^4)^{-1}\le 1-\frac{v/u^4}{1+v/R_0^4}.
+\]
+Subtracting the resulting upper bound on the tail and adding the atom gives a lower bound
+\[
+ 9.55z^3+v\left(-\frac{8.6}{R_0}
+     +\frac{8.6}{5R_0}\frac v{R_0^4+v}+\frac{4.9}{1/2+v}\right).
+\]
+The parenthesis exceeds $-5$ at $0,1/16$ and has no interior minimum there since the sign of its derivative is that of a positive multiple of $((1/2+v)/(R_0^4+v))^2$ minus $4.9$. This suffices.
+
+For $1/2\le z\le\sqrt2$, the continuous mass is $0.6192$ and its normalized mean of $r$ is $3R_0^4/7<0.056$. Jensen's inequality bounds the proposed integral below by
+\[
+              0.6192\frac{v}{v+0.056}+4.9\frac{v}{v+1/2}.
+\]
+Clearing denominators and dividing by $z^3$ reduces the claim to
+\[
+ P(z):=z(5.5192z^4+0.584)-D(z)(z^8+0.556z^4+0.028)>0.
+\]
+We include a rational check. For $[a,b]=[1/2,1]$ and $[1,3/2]$ expand $(1+y)^{12}P((a+by)/(1+y))$. Its coefficient of $y^i$ divided by $\binom{12}i$ is
+\[
+  \sum_{\ell=0}^i\frac{\binom i\ell}{\binom{12}\ell}
+             (b-a)^\ell \sum_{j=\ell}^{12}\binom j\ell a^{j-\ell}[z^j]P .
+\]
+These numbers are positive for $0\le i\le12$. Here are details for checking signs. On the first interval round the coefficients of $10000P(t/2)$ down to
+\[
+ (-2674,3620,60,0,-3321,2593,75.5,0,-375.3,97.5,8.4,0,-0.25).
+\]
+In the expansion of this lower polynomial in $t-1$ the first four coefficients are positive with sum $4755.75$. The later negative ones have total magnitude $6057.5$. For $3\le i\le10$ the binomial weight at four is at most $7/9$ times that at three, and weights decrease. This proves positivity through $i=10$. For the last two use the positive value at $t=2$ and negative derivative there, since the penultimate normalized coefficient is the value minus one twelfth of this derivative. On the second interval round the monomial coefficients of $10000P(t)$ down to integers. Its expansion at one starts $1139,-4416,19060$ and the coefficients at degrees three through eight are positive, the eighth exceeding the total magnitude of the remaining terms. The corresponding normalized coefficients are therefore at least $1139-2208i/12+4765i(i-1)/132>0$. This proves both signs and the lemma.
+\end{proof}
+
+\section{The free resolvent and its gradient}
+
+Fix $d\ge q\ge2$, set $s=d/12$ and let $v$ minimize the loss on an open set $B\subset\R^q$ of finite positive volume. Write
+\[
+   F=\int_B(1-v)^2,\qquad G=s\int_B|\nabla v|^2,\qquad
+   B_s(l)=\int_{\R^q}\frac{sl^2|\xi|^2}{1+sl^2|\xi|^2}
+                        |\widehat{\1_B}(\xi)|^2\dd\xi .
+\]
+
+\begin{lemma}\label{N:joint}
+For $l>0$,
+\[
+          B_s(l)\le\tfrac12\left(F+\sqrt{F^2+4l^2 FG}\right).
+\]
+\end{lemma}
+\begin{proof}
+Use $w=(1-sl^2\Delta)^{-1}\1_B$ on the full space and $\phi=2v-v^2$ extended by zero. By truncation $0\le v\le1$, so $\phi$ is an admissible $H^1$ test. Plancherel and the weak equation for $w$ tested with $\phi$ give
+\[
+ B_s(l)=\int_B(1-w)
+       =\int_B\left((1-v)^2(1-w)+2s l^2(1-v)\nabla v\cdot\nabla w\right).
+\]
+Take $Z$ conditionally Gaussian of mean zero and covariance $2s l^2 T I$ given a unit exponential variable $T$. Its characteristic function is $(1+sl^2|\xi|^2)^{-1}$. For a unit vector $e$,
+\[
+   w(u)=\E\1_B(u-Z),\qquad
+   l\sqrt{s}\,\partial_e w(u)=-\E\big[\1_B(u-Z)H\big],
+       \qquad H=\frac{e\cdot Z}{2l\sqrt{s}\,T}.
+\]
+The Gaussian derivative norms in $L^1$ are integrable over $T$ since $\E T^{-1/2}<\infty$. The identities hold in all directions off one null set by taking coordinate derivatives. Mixing the conditional density $\sqrt{T/\pi}\exp(-Th^2)$ against $\ee^{-T}\dd T$ gives $H$ density $1/(2(1+h^2)^{3/2})$.
+
+At each point choose $e$ along $\nabla v$, taking any direction at a zero. With $a=(1-v)^2$, $b=2l\sqrt{s}(1-v)|\nabla v|$ the integrand becomes, since $\E H=0$,
+\[
+   \E[(1-\1_B(u-Z))(a+bH)]\le \E(a+bH)_+
+                           =\tfrac12(a+\sqrt{a^2+b^2}).
+\]
+The last equality follows by integration from $-a/b$ for $b>0$ and directly at zero. Bound the integral of $(1-v)\sqrt{(1-v)^2+4sl^2|\nabla v|^2}$ by Cauchy--Schwarz.
+\end{proof}
+
+\begin{lemma}\label{N:mix}
+There is a positive random variable $h$ with
+\[
+ \E h^{-2j}=\frac{\Gamma(2-j)\Gamma(1+q/2)}{\Gamma(1+q/2-j)}
+                       \qquad(j=\pm\tfrac12)
+\]
+such that for $t>0$,
+\[
+ -E_0(B,\sqrt t)\le \E_h\int B_s\left(
+                    \sqrt{\frac{q-1}{q t s h^2 r}}\right)\dd\rho(r).
+\]
+\end{lemma}
+\begin{proof}
+We follow the chord average and scale mixture of \cite[Lemma 5.1]{NMeans}. On each frequency chord parallel to the displacement $z$ of Lemma~\ref{N:weighted}, with half-length $h$, the contributions to $W_{q-1}(z)$ and $J_{q-1}$ are $h^2 W_1(|z|/h)$ and $h^2\pi/2$ by scaling. Lines missing the ball contribute zero. Thus integrate Lemma~\ref{N:scalar} with weights proportional to $h^2$ on the perpendicular unit ball in $q-2$ variables. Here $h^2$ has beta law with parameters $2,(q-2)/2$ for $q>2$, and $h=1$ for $q=2$, giving the stated moments. Average the bound in Lemma~\ref{N:weighted} over the $q$ coordinate axes. Concavity of $w\mapsto w/(w+r)$ permits replacing $|\xi_\perp|^2$ by $(q-1)|\xi|^2/q$ at fixed $h,r$. Substitution proves the claim. Before this averaging the same bound holds with $|\xi|^2$ replaced in $B_s$ by $|\xi_\perp|^2$ for a fixed axis, and the argument multiplied by $\sqrt{q/(q-1)}$.
+\end{proof}
+
+\section{The error after separation}
+
+We work at $k=1$ from now on. This suffices since dilation by $k$ scales the volume by $k^d$, the eigenvalues by $k^{-2}$ and $D_{kU}(t)=k^dD_U(t/k^2)$. Set $s=d/12$ and for every subproduct $V$ write $z_V=D_V(s)/|V|$. For $U=A\times B$ of total dimension $d=p+q$ write
+\[
+     x=z_A,\quad y=z_B,\quad
+     \Delta=\frac{E_0(U,1)}{|U|}=1-\frac{N_U(1)}{L_d|U|}.
+\]
+The Dirichlet eigenvalues on a product are all pairwise sums with multiplicity. Indeed smooth compact tensors are dense in the product form domain by convolution with product mollifiers and approximation by Riemann sums. Testing the product eigenfunctions on those tensors gives the eigenvalue assertion by the completeness of the tensor basis.
+
+\begin{proposition}\label{N:prop:balance}
+If $p=\dim A\ge1$ and $q=\dim B\ge2$, then
+\begin{equation}\label{N:balance}
+       \Delta\ge x-14.9\, (1-x)\frac{d}{d-x}\, y .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $t_i=1-\lambda_i(A)>0$ put $l_i=\sqrt{(q-1)/(q t_i s h^2 r)}$ using the measure $\rho$ and the law of $h$ in Lemma~\ref{N:mix}. Use the moments and the measure
+\[
+ M_j=\frac{L_q}{L_d |A|}\sum_{t_i>0}t_i^{q/2-j},\qquad
+ \int f\dd\mu=\frac{L_q}{L_d |A|}\sum_{t_i>0}t_i^{q/2}\E_h\int f(l_i)\dd\rho(r).
+\]
+By separation and Lemma~\ref{N:mix},
+\begin{equation}\label{N:sum}
+        1-\Delta\le M_0+\frac1{|B|}\int B_s(l)\dd\mu .
+\end{equation}
+Set $R=(1-x)d/(d-x)$ and put $a=R^{-1}\int l\dd\mu$, $b=R^{-1}\int l^{-1}\dd\mu$. We prove
+\begin{equation}\label{N:mom}
+ M_0\le1-x,\qquad (a^2,ab)\le
+ \begin{cases}
+    (691,52)& q\ge3,\\
+    (610,74)& q=2
+ \end{cases}
+\end{equation}
+with componentwise bounds.
+
+Indeed $L_q L_{q/2,p}=L_d$, so \eqref{N:heat} gives the first bound. For $j=\pm1/2$ with $q/2-j\ge1$ apply \eqref{N:heat} at order $q/2-j$ to obtain
+\[
+ M_j\le R\frac{\Gamma(1+q/2-j)}{\Gamma(1+q/2)}
+                \frac{\Gamma(1+d/2)}{\Gamma(1+d/2-j)}.
+\]
+The time in that estimate is $(d-2j)/12$. At $j=-1/2$ monotonicity of the loss suffices. At $j=1/2$ let $\Lambda$ have the spectral law of $H_A$ in the normalized constant function, meaning the mass of an eigenvalue is the squared length of the projection of $|A|^{-1/2}\1$ onto its eigenspace. Then $u=(1+s\Lambda)^{-1}$ has mean $1-x$, so
+\[
+   1-D_A((d-1)/12)/|A|=\E\frac{d\cdot u}{d-1+u}\le R
+\]
+by concavity.
+
+Put $a_0=\sqrt{3\pi/2}\,m_-$ and $b_0=\sqrt{3\pi/32}\,m_+$. Substitution of the moments of $h$ cancels both gamma ratios involving $q$. For $q\ge3$ this gives
+\[
+ a\le a_0\sqrt{\frac{q-1}q}\sqrt{\frac2d}
+                 \frac{\Gamma(1+d/2)}{\Gamma((d+1)/2)},\qquad
+ b\le b_0\sqrt{\frac q{q-1}}\sqrt{\frac d2}
+                 \frac{\Gamma(1+d/2)}{\Gamma((d+3)/2)}.
+\]
+The bound on $b$ also holds at $q=2$. The normalized gamma factors including $\sqrt{2/d}$ and $\sqrt{d/2}$, respectively, are bounded by $\sqrt{1+1/d}$ and one by log convexity and recurrence. Their product is at most one by log convexity. Since $q\le d$ this gives $a^2\le a_0^2<691$, $ab\le a_0b_0<52$ using $\pi<22/7$.
+
+At $q=2$ put $h_0=1/d$. Since $\sqrt t\le(t+h_0)/(2\sqrt{h_0})$, summing and including all modes up to the raised energy gives
+\[
+ M_{1/2}\le\frac{\sqrt d}2(1+h_0)^{d/2}
+               \left(1-\frac{D_A(s/(1+h_0))}{|A|}\right)
+          \le\tfrac12\sqrt{d\ee}\,R.
+\]
+The last step uses $s/(1+h_0)\ge(d-1)/12$. Now $h=1$, so $a\le\sqrt{\ee/\pi}\,a_0$. Thus $a^2\le(3\ee/2)m_-^2<610$ and $ab\le\sqrt{2\ee/\pi}\,a_0 b_0<74$ by the bound on $b$. This proves \eqref{N:mom}.
+
+Lemma~\ref{N:joint} and Cauchy--Schwarz, using $\sqrt l$ as one factor in the integral of the square root and $\mu((0,\infty))=mM_0\le mR$, give
+\[
+       \int B_s(l)\dd\mu\le
+          \frac{R}{2}\left(mF+\sqrt{abF^2+4a^2 FG}\right).
+\]
+For either pair $(P,Q)$ in \eqref{N:mom}, $K=29.8$ and $t\ge0$,
+\[
+             m+\sqrt{Q+4Pt}\le K(1+t).
+\]
+Indeed $\sqrt u\le Ku/(4P)+P/K$ and $(1-Q/(4P))K^2-mK-P>15$ in both cases by multiplication. Apply this at $t=G/F$ with the zero case by continuity. Use $F+G=y|B|$ and $K/2=14.9$ in \eqref{N:sum} to obtain \eqref{N:balance}.
+\end{proof}
+
+\section{A product with no assumptions on the factors}
+
+In the setting of Theorem~\ref{N:th:many}, use independent $\Lambda_i$ with the spectral laws of the normalized constant functions on $U_i$, as in Proposition~\ref{N:prop:balance}. For a subproduct $V$, separation gives
+\[
+     1-z_V=\E\frac{1}{1+\sum_{i\text{ in }V} s\Lambda_i}.
+\]
+It follows that
+\begin{equation}\label{N:odds}
+     \frac{z_V}{1-z_V}\ge
+                \sum_{i\text{ in }V}\frac{z_{U_i}}{1-z_{U_i}}.
+\end{equation}
+Indeed the reciprocal inside the expectation is
+$(1+\sum_i (R_i^{-1}-1))^{-1}$ with $R_i=(1+s\Lambda_i)^{-1}$. Holding all other variables fixed gives the concave function $R_i/(1+cR_i)$ with $c\ge0$. Use Jensen in each independent variable. Also $z_{A\times B}\le z_A+z_B$ by subadditivity of $u/(1+u)$ on $u\ge0$.
+
+\begin{proof}[Proof of Theorem~\ref{N:th:many}]
+If at least two factors are one-dimensional, their product satisfies \polya's bound. In fact each open set on the line is a disjoint union of intervals and the rectangle estimate follows by covering the positive lattice points in the frequency ellipse by the preceding unit squares inside the positive quadrant. Summing over the rectangles gives the bound including ties. Apply the first assertion of Theorem~\ref{N:th:two}, proved independently below, with this pair as first factor.
+
+Suppose first that all dimensions are at least two. Choose $B$ with smallest $y=z_B$, and let $A$ be the remaining product, $x=z_A$. The choice of $B$ implies $y\le x$, so $z_U\le x+y\le2x$ and by \eqref{N:odds}
+\[
+          \frac{x}{1-x}\ge (n-1)\frac{y}{1-y},
+             \qquad (1-x)y\le\frac{x}{n-1+x/(1-x)}
+                                  \le\frac{x}{n-1+x}.
+\]
+Since $d\ge32$ and $14.9(1+x/31)\le0.998(15+x)$ for $0\le x\le1$, \eqref{N:balance} gives
+\[
+          \Delta\ge x-\frac{14.9(1+x/31)x}{15+x}
+                      \ge0.002 x\ge\frac1{1000}z_U .
+\]
+
+For exactly one line factor, now denote this factor by $B$ and the remaining product by $A$, of dimension $p\ge30$. Applied within $A$ at any frequency $\sqrt t$, the preceding split gives
+\[
+ \frac{E_0(A,\sqrt t)}{|A|}\ge u\left(1-\frac{14.9(1+u/29)}{14+u}\right)
+             \ge -0.065\frac{D_A(p/(12t))}{|A|},
+\]
+where $u$ is the loss fraction of the factors left after removing the least-loss one at time $p/(12t)$. Indeed $14.9(1+u/29)\le1.065(14+u)$ and $u\le D_A(p/(12t))/|A|$. Set $s=(p+1)/12$. For $0<t\le1$ spectral calculus and \eqref{N:heat} give
+\[
+               D_A(p/(12t))\le D_A(s)/t\le E_1(A,1)/t .
+\]
+Lemma~\ref{N:line} below therefore gives $\Delta\ge x/10$. In the opposite order, sum the preceding count bound on $A$ over $t=1-\lambda_j(B)>0$. The normalized residual moments of orders $p/2,p/2-1$ with prefactor $L_p/(L_d|B|)$ are at most $1-y,d/p$ by \eqref{N:heat}, since both orders are at least one. Hence $\Delta\ge y-0.065(d/p)x$. Add eleven copies of $\Delta\ge x/10$ to this bound and divide by twelve. As $d/p\le31/30$, this gives $\Delta\ge(x+y)/12\ge z_U/12$.
+\end{proof}
+
+\section{Stability under a small excess}
+
+We first give a common estimate for the two uses of a line factor. It adapts the integral argument of \cite[Section 6]{NMeans}.
+\begin{lemma}\label{N:line}
+Let $q=1$, $p\ge2$, $\beta=p/2$, $F=E_1(A,1)$ and $d_A(t)=L_p |A|t^\beta-N_A(t)$. If for $0<t\le1$,
+\[
+              d_A(t)\ge-\theta L_p F t^{\beta-1}
+\]
+with $0\le\theta\le0.004$, or with $0\le\theta\le0.065$ and $\beta\ge15$, then $\Delta\ge x/10$.
+\end{lemma}
+\begin{proof}
+Separation and the interval bound give $\Delta\ge E_{1/2}(A,1)/|A|$. From \eqref{N:heat} with auxiliary time $(p+2)/12$, at $0<t\le1$,
+\[
+ J(t):=\int_0^t d_A(v)\dd v
+    = L_{1,p}t^{\beta+1}E_1(A,\sqrt t)
+                \le 7t^\beta L_{1,p} F.
+\]
+Thus on $[t_0,1]$, $t_0=\exp(-3/\beta)$, the integral of $d_A$ is at least $(1-7\ee^{-3})L_{1,p}F$. Integrate the nonnegative function $d_A(t)+\theta L_p F t^{\beta-1}$ against $1/(2\sqrt{1-t})$, using the lower bound $\sqrt\beta/(2\sqrt3)$ for the weight on this interval. Subtract the full added term and use the beta integral to get
+\[
+ E_{1/2}(A,1)\ge F\left(
+    \frac{(1-7\ee^{-3})\sqrt\beta}{2\sqrt3}
+          \frac{L_{1,p}}{L_{1/2,p}}
+             -\theta\frac{\beta+1/2}{\beta}\right) .
+\]
+By Cauchy--Schwarz on the unit ball the average of $\sqrt{1-|\xi|^2}$ is at most the square root of the average of $1-|\xi|^2$. Hence $L_{1,p}/L_{1/2,p}\ge1/\sqrt{\beta+1}$. Using $\ee^3>20$, the bracket exceeds $1/10$ in both cases by substitution of the smallest permitted $\beta$ and largest $\theta$. Finally $F\ge D_A(s)$ by \eqref{N:heat} and monotonicity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{N:th:two}]
+At unit frequency $X=|U|x$, $Y=|U|y$. When $p,q\ge2$, the coefficient of $y$ in \eqref{N:balance} is below 15 since $(1-x)d/(d-x)\le1$. Using both orders proves the last assertion.
+
+Suppose the premise in \eqref{N:near} holds. Write $\eta=1/2000$, or $\eta=0$ under the non-strict \polya\ premise. By \eqref{N:heat} at order one, at $0<t\le1$ we have
+\[
+ N_A(t)\le L_p t^{p/2}\left(|A|+
+               \eta\left(1+\frac{6(p+2)}{dt}\right)D_A(s)\right).
+\]
+Sum on $t=1-\lambda_j(B)>0$. The leading sum costs at most $L_d |U|(1-y)$ by \eqref{N:heat}. For the lower moment use
+\[
+       \frac{L_p}{L_d |B|}\sum_{t>0} t^{p/2-1}\le \ee d/p.
+\]
+Indeed $N_B(v)\le\ee L_q |B|v^{q/2}$ by bounding the count by the first Riesz sum at $v(1+2/q)$ divided by $2v/q$ and using \eqref{N:heat}. This gives $(1+2/q)^{q/2}\le\ee$. Integrate the count bound to order $p/2-1$, using it directly at order zero. The factor $d/p$ is $L_{p/2-1,q}/L_{p/2,q}$. Hence
+\[
+          \Delta\ge y-(1+6\ee(p+2)/p)\eta x\ge y-34\eta x.
+\]
+For $q\ge2$, add 16 copies of this inequality to $\Delta\ge x-15y$ and divide by 17. This gives $17\Delta\ge(1-544\eta)x+y$, as needed.
+
+For $q=1$ use $E_1(A,\sqrt t)\le 7E_1(A,1)/t$ from \eqref{N:heat} at auxiliary time $(p+2)/12$. Lemma~\ref{N:line} applies with $\theta=7\eta$. Adding ten times $\Delta\ge x/10$ to $\Delta\ge y-34\eta x$ and dividing by eleven proves the two claims also in this case.
+\end{proof}
+
+\section{An explicit scale for thin products}
+
+\begin{proof}[Proof of Theorem~\ref{N:th:thin}]
+Scale to $k=1$, since $h(A)$ and $P_e(B)/|B|$ both scale as inverse lengths. Let $v$ minimize the loss on $A$ at $s=d/12$. Then $0\le v\le1$ and $2v-v^2\in W^{1,1}_0(A)$ by the chain rule, density and finite volume. Thus
+\[
+ |A|x\ge 2\sqrt s\int_A(1-v)|\nabla v|
+     \ge \sqrt s\,h(A)\int_A (2v-v^2)
+     \ge \sqrt s\,h(A)|A|(1-x),
+\]
+using $\int_A v=|A|(1-x)$.
+
+In the notation of Proposition~\ref{N:prop:balance}, keep the axis $e$ in the proof of Lemma~\ref{N:mix}. Denote by $B_s^\perp(l)$ the same Fourier integral as $B_s(l)$ with $|\xi_\perp|^2$ in the multiplier in place of $|\xi|^2$. We obtain in place of \eqref{N:sum}
+\[
+ 1-\Delta\le 1-x+\frac1{|B|}\int B_s^\perp\left(l\sqrt{q/(q-1)}\right)\dd\mu(l).
+\]
+Take $Z$ in $e^\perp$ conditionally Gaussian with covariance $2sl^2 T I$ for a unit exponential variable $T$. As in the proof of \cite[Lemma 5.1]{NMeans}, Plancherel gives
+\[
+ B_s^\perp(l)=\tfrac12\E|B\triangle(B+Z)|
+            \le \tfrac12 l\sqrt{s}\,P_e(B).
+\]
+Indeed on each section $S$ of finite perimeter and volume, the translation difference in measure is at most $\int|Z\cdot n|\,\dd|D\1_S|$ by mollification and the fundamental theorem of calculus, with $n$ the unit polar vector of the distributional derivative. Every unit projection of $Z$ in $e^\perp$ has mean absolute value $l\sqrt{s}$ by the Gaussian integral and $\E\sqrt T=\sqrt\pi/2$. Average on each section and integrate in height.
+
+Use $\int l\,\dd\mu=Ra$ and \eqref{N:mom}. The coefficient $\tfrac12\sqrt{q/(q-1)}\,a\,d/(d-x)$ is bounded by $(3/4)\sqrt{1220}$ at $q=2$ and by $(2/3)\sqrt{(3/2)691}$ at $q\ge3$, both below 28. Thus
+\[
+  \Delta\ge x-28(1-x)\sqrt s\,P_e(B)/|B|\ge x/8 .
+\]
+Finally $h(A)\ge p(\omega_p/|A|)^{1/p}$ by coarea and the Euclidean isoperimetric inequality, including for $p=1$. The same isoperimetric inequality on the sections gives $P_e(B)>0$. Use $h(aA)=h(A)/a$ for the stated scale.
+\end{proof}
+
 \section*{Acknowledgments}
 This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
@@ -1387,6 +1911,20 @@ This work was done overwhelmingly by AI models, under author's supervision and s
 \bibitem{HW} X. He and Z. Wang, \emph{P\'olya's conjecture for thin products}, \href{https://doi.org/10.1093/imrn/rnag182}{Int. Math. Res. Not. IMRN (2026), no.~16, rnag182}.
 \bibitem{Iv} V. Ivrii, \emph{Microlocal Analysis, Sharp Spectral Asymptotics and Applications}, \href{https://www.math.toronto.edu/ivrii/Victor_Ivrii_Microlocal_Analysis,_Sharp_Spectral_Asymptotics_and_Applications.pdf}{online edition}, 9 July 2023. Page references use the printed pagination.
 \bibitem{PW} Q. Peng and P. Wu, \emph{Quantitative two-term Weyl laws on smooth bounded Euclidean domains}, \href{https://hexagonmath.org/2612.04269v1}{Hexagon 2612.04269v1} (2026).
+\bibitem{NPhase}
+D. Goel, \emph{Every drum of finite perimeter obeys \polya's (1954) conjecture at high enough pitch, and planar ones at every pitch once stretched enough}, version 2 (2026), \href{https://doi.org/10.5281/zenodo.25668187}{doi:10.5281/zenodo.25668187}.
+\bibitem{NJL}
+R. Jiang and F. Lin, \emph{\polya's conjecture up to $\epsilon$-loss and quantitative estimates for the remainder of Weyl's law}, \href{https://arxiv.org/abs/2507.04307v4}{arXiv:2507.04307v4}.
+\bibitem{NLarson}
+S. Larson, \emph{On the remainder term of the Berezin inequality on a convex domain}, \href{https://arxiv.org/abs/1509.06705v3}{arXiv:1509.06705v3}.
+\bibitem{NMeans}
+D. Goel, \emph{A positive fraction of every drum's modes obeys \polya's (1954) conjecture, and so do all Riesz means from order 19/20}, version 2 (2026), \href{https://doi.org/10.5281/zenodo.25666736}{doi:10.5281/zenodo.25666736}.
+\bibitem{NLaptev}
+A. Laptev, \emph{Dirichlet and Neumann eigenvalue problems on domains in Euclidean spaces}, J. Funct. Anal. \textbf{151} (1997), 531--545.
+\bibitem{NPer}
+M. Perreault, \emph{Unconditional Dirichlet Tensor-Power P\'olya Inequalities and the Asymptotic Spectrum of Spectral Measures}, Zenodo, version 1.0.1 (2026), \href{https://doi.org/10.5281/zenodo.25662507}{doi:10.5281/zenodo.25662507}.
+\bibitem{NWP}
+P. Wu and Q. Peng, \emph{The boundary term in the sharp Weyl count on rough Euclidean domains}, Zenodo, version 1.1.0 (2026), \href{https://doi.org/10.5281/zenodo.25670360}{doi:10.5281/zenodo.25670360}.
 \end{thebibliography}
 
 \end{document}
