@@ -1,0 +1,29 @@
+Copyright (C) Dave Goel 2026--now.
+
+Third-party license and notice paths are relative to the repository root.
+
+This proof uses and adapts portions of Dave Goel's Dirichlet proofs
+for the companion paper on Riesz means below order one. In particular,
+Stacks/CheegerAbsolute.lean adapts the superlevel argument of
+Drum/Proofs/Cheeger.lean to the absolute value of signed functions.
+The phase and energy calculations in Drum/Proofs have been adapted for
+the product estimates. Earlier grants on existing material are preserved.
+
+Drum/Proofs/CheegerBasic.lean, CheegerPrekopaLeindler.lean and
+CheegerBrunnMinkowski.lean retain Jonathan Ho's copyright and the Drum
+adaptation notices. They come from the companion project's Lean 4.37.1
+adaptation of Lean Pool's Isoperimetric library.
+See third_party/Isoperimetric/NOTICE and third_party/Isoperimetric/LICENSE.
+
+The beta integral passages identified in Drum/Proofs/Layer.lean and
+Drum/Proofs/ProjectionBeta.lean use Dave Goel's earlier PolyaSums
+development at revision 235abcba84b8c7b74e35f937a65e626cf8c86654.
+See third_party/PolyaSums/NOTICE and third_party/PolyaSums/LICENSE-APACHE.
+
+Dave Goel adapted five modules in Stacks/MorseSard from the proof of the Morse–Sard
+theorem by OpenAI, from Lean Pool's ExoticFourSphere. Their copyright
+notices remain in the files. See third_party/ExoticFourSphere/NOTICE
+and third_party/ExoticFourSphere/LICENSE.
+
+The package manifest pins Mathlib and its dependencies. Their own
+licenses apply.

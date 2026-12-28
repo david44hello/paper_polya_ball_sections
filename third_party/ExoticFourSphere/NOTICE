@@ -1,0 +1,23 @@
+Lean Pool
+=========
+
+Copyright the Lean Pool contributors and the respective project authors.
+
+Lean Pool is licensed under the Apache License, Version 2.0. See the LICENSE
+file for the full license text.
+
+Lean Pool is an aggregation of third-party Lean 4 formalizations. Each project
+under LeanPool/ is the work of its original authors, who retain copyright as
+recorded in the per-file headers and in the project registry.
+
+Excerpt applicable to the five adapted modules in Stacks/MorseSard
+
+Projects originally licensed under the Apache License, Version 2.0
+  LeanPool/ExoticFourSphere          https://github.com/openai/math
+
+Source
+  https://github.com/LeanPool/lean-pool/tree/421cfbd3592994650d3ca903da6205f6ffdc3407/LeanPool/ExoticFourSphere/Analysis/Sard
+
+The adaptation retains the upstream copyrights and namespace. It replaces
+the general-position import with the necessary Mathlib imports, uses local
+module paths, and updates deprecated names for Lean 4.37.1.
