@@ -1,0 +1,244 @@
+version: v0.4
+project:
+  name: Strict Dirichlet Pólya bounds for round sections and products, with stretching results given local spectral and wave estimates
+  description: Theorems 1.1 and 1.3 and Corollary 1.2 give the strict counting result at positive energies in dimension at least two for nonempty finite-volume open sets with almost all sections perpendicular to one fixed direction empty or balls, the sharp ball section estimate and its ellipsoid application, including every three-dimensional ellipsoid. The library also proves optimality of the coefficient in Theorem 1.3 outside the comparison. Theorems A1.1–A1.4 give uniform stretching bounds, two-term asymptotics for joint divergence of frequency and stretch, an ellipsoid law for frequency divergence alone, and the half-order equivalence. Proposition A5.1 and Corollary A8.1 give the infimum limit and stability. The smooth results use Ivrii’s spectral estimates, normal trace and boundary wave inputs. Theorem A1.5 gives the uniform two-term asymptotic for convex polytopes with a bounded number of facets. For the three-dimensional polytope gap, the index bound and A1.1(ii), the planar Dirichlet inequality follows from Theorem 1.1. Theorems B1.1–B1.3 give a positive remainder for products of at least sixteen open factors of finite positive volume in positive dimensions, two-factor estimates, and a thin product criterion including a positive explicit scale.
+  authors: [Dave Goel]
+  responsible_maintainers: [Dave Goel]
+  license: CC-BY-NC-SA-4.0
+classification:
+  arxiv: [math.SP, math.AP]
+  msc2020: [35P15, 35P20, 35J05]
+sources:
+- title: Pólya’s (1954) Drum Conjecture Holds for Every Solid Stacked from Round Disks, Including Every 3D Ellipsoid
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25678648
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25678648
+  relationship: formalizes
+  note: Theorem numbers follow version 3.
+- title: Strict Dirichlet Pólya Inequality for Simply Connected Planar Domains
+  authors: [Quanyu Tang, Zuoqin Wang]
+  id: arXiv:2610.13139v1
+  type: paper
+  location: https://arxiv.org/abs/2610.13139v1
+  relationship: other
+  note: The manuscript cites Theorem 1.2. The library proves the required convex case directly from the section theorem.
+- title: Microlocal Analysis, Sharp Spectral Asymptotics and Applications
+  authors: [Victor Ivrii]
+  id: https://www.math.toronto.edu/ivrii/Victor_Ivrii_Microlocal_Analysis,_Sharp_Spectral_Asymptotics_and_Applications.pdf
+  type: book
+  location: https://www.math.toronto.edu/ivrii/Victor_Ivrii_Microlocal_Analysis,_Sharp_Spectral_Asymptotics_and_Applications.pdf
+  relationship: other
+  note: Local Dirichlet trace and first Riesz estimates in Chapters 7 and 8 of the July 2023 edition.
+- title: Pointwise Spectral Asymptotics out of the Diagonal near Boundary
+  authors: [Victor Ivrii]
+  id: arXiv:2107.04807
+  type: paper
+  location: https://arxiv.org/abs/2107.04807
+  relationship: other
+  note: Equation (1.9) supplies pointwise spectral slices.
+- title: "Measure and continuous vector field at a boundary I: Propagation equations and wave observability"
+  authors: [Nicolas Burq, Belhassen Dehman, Jérôme Le Rousseau]
+  id: arXiv:2407.02255v1
+  type: paper
+  location: https://arxiv.org/abs/2407.02255v1
+  relationship: other
+  note: Proposition 3.1, Section 5, Theorem 6.1 and the forced jump computation.
+- title: "Measure and continuous vector field at a boundary II: Geodesics and support propagation"
+  authors: [Nicolas Burq, Belhassen Dehman, Jérôme Le Rousseau]
+  id: arXiv:2407.02259v1
+  type: paper
+  location: https://arxiv.org/abs/2407.02259v1
+  relationship: other
+  note: Theorem 3.4 and compactness of generalized trajectories in Appendix B.2.
+related_formalizations:
+- id: https://github.com/LeanPool/lean-pool/tree/421cfbd3592994650d3ca903da6205f6ffdc3407/LeanPool/ExoticFourSphere/Analysis/Sard
+  relationship: builds-on
+  note: The proof of Morse–Sard for smooth maps is used in charts of the regular hypersurfaces.
+- id: https://github.com/hojonathanho/isoperimetric
+  relationship: builds-on
+  note: The Brunn–Minkowski theorem gives the L¹ inequality used in the dilation bound.
+- id: https://github.com/david44hello/paper_riesz_means_below_order_one
+  relationship: builds-on
+  note: The proof uses portions of the Dirichlet form, spectral and integral computations.
+- id: https://github.com/david44hello/paper_polya-conjecture-dirichlet-eigenvalue-sums
+  relationship: builds-on
+  note: Earlier beta integral calculations, as credited in the reused files.
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: Strict Dirichlet Pólya bounds for round sections and products, with stretching results given local spectral and wave estimates
+  abstract: Theorems 1.1 and 1.3 and Corollary 1.2 give the strict counting result at positive energies in dimension at least two for nonempty finite-volume open sets with almost all sections perpendicular to one fixed direction empty or balls, the sharp ball section estimate and its ellipsoid application, including every three-dimensional ellipsoid. The library also proves optimality of the coefficient in Theorem 1.3 outside the comparison. Theorems A1.1–A1.4 give uniform stretching bounds, two-term asymptotics for joint divergence of frequency and stretch, an ellipsoid law for frequency divergence alone, and the half-order equivalence. Proposition A5.1 and Corollary A8.1 give the infimum limit and stability. The smooth results use Ivrii’s spectral estimates, normal trace and boundary wave inputs. Theorem A1.5 gives the uniform two-term asymptotic for convex polytopes with a bounded number of facets. For the three-dimensional polytope gap, the index bound and A1.1(ii), the planar Dirichlet inequality follows from Theorem 1.1. Theorems B1.1–B1.3 give a positive remainder for products of at least sixteen open factors of finite positive volume in positive dimensions, two-factor estimates, and a thin product criterion including a positive explicit scale.
+status:
+  scope: The comparison has 21 result declarations, 12 with no extra analytic hypothesis and 9 with explicit outside inputs, plus 13 helper theorems needed for definitions. The six smooth inputs are formulations of Ivrii’s local one-term trace, spectral cluster and first Riesz mean estimates, the normal trace bound for the Dirichlet graph norm, and results on wave measures and generalized rays by Burq, Dehman and Le Rousseau. They include uniformity along sequences of domains where specified. The guide explains how the sources yield these hypotheses. Lean takes the hypotheses as given. There are no custom axiom declarations or assumed computer checks.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Gemini, ChatGPT]
+    tool_setup: "Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: The spectrum uses min–max on a smooth core. The proof uses a finite mesh for the phase count, angular moments for the dimension shift and a defect measure argument for the smooth local models. The comparison covers the main theorems and corollaries and Proposition A5.1. Lemmas and Propositions A6.1 and B5.1 are outside it. The library proves supporting versions except for the separate continuous lemma 5.1 and the full generality of Lemma A2.1. The proof library has no open slots. Each of the 34 statements in the comparison file has one open proof slot by design.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: Polya
+  statements:
+  - source: "Theorem 1.1. In dimension at least two, the closed count is strictly below the volume bound at positive energies and the eigenvalue bound is strict at every positive index for nonempty finite-volume open sets with almost every section in one fixed direction empty or an open ball."
+    lean: Polya.Paper.ball_sections
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.2. Strict count at positive energies and strict eigenvalue bounds at positive indices on translated open ellipsoids in dimension at least three with equal middle eigenvalues of the positive definite defining form."
+    lean: Polya.Paper.ellipsoids
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.2. Strict count at positive energies and strict eigenvalue bounds at positive indices for every translated open ellipsoid defined by a positive definite quadratic form in dimension three."
+    lean: Polya.Paper.ellipsoids_three
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.2. Strict count at positive energies for all translated invertible linear images of the open unit ball in dimension three."
+    lean: Polya.Paper.affine_three
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.3. Strict form inequality at every nonnegative cutoff for nonzero complex L² data of finite Fourier kinetic energy vanishing almost everywhere outside a positive-radius open ball in positive dimension."
+    lean: Polya.Paper.ball_estimate
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem A1.1(i). Uniform positive lower bound on the rescaled deficit (1+sk)(c_d − N(k)/(V k^d)), where s is the smallest singular value and V the image volume, at positive frequency when the second largest singular value is sufficiently large relative to the smallest in dimension at least three over nonempty compact families of nonempty bounded smooth open sets. Given the smooth inputs in the guide."
+    lean: Polya.Paper.A1_1_two_long
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem A1.1(ii). Uniform positive lower bound on the rescaled deficit (1+sk)(c_d − N(k)/(V k^d)), where s is the smallest singular value and V the image volume, at positive frequency when the largest singular value is sufficiently large relative to the smallest in dimension three over nonempty compact families of nonempty bounded smooth convex open sets. Given the smooth inputs in the guide."
+    lean: Polya.Paper.A1_1_convex
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem A1.1(iii). Uniform positive lower bound on the rescaled deficit (1+sk)(c_d − N(k)/(V k^d)), where s is the smallest singular value and V the image volume, at positive frequency when the largest singular value is sufficiently large relative to the smallest over nonempty compact families of nonempty bounded smooth planar open sets. Given the smooth inputs in the guide."
+    lean: Polya.Paper.A1_1_planar
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem A1.1(iv). Uniform positive lower bound on the rescaled deficit (1+sk)(c_d − N(k)/(V k^d)), where s is the smallest singular value and V the image volume, at positive frequency for invertible linear images of the unit ball centered at zero in dimension at least two with sufficiently large longest-to-shortest axis ratio. Given the smooth inputs in the guide."
+    lean: Polya.Paper.A1_1_ball
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem A1.2. Uniform two-term expansion in dimension at least two for nonempty compact families of nonempty bounded smooth open sets as both frequency and largest singular value of the stretching map diverge, with smallest singular value one. Given the smooth inputs in the guide."
+    lean: Polya.Paper.A1_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem A1.3. Uniform two-term expansion in dimension at least two for ellipsoids with shortest semiaxis one, including translations, as frequency diverges. Given the smooth inputs in the guide."
+    lean: Polya.Paper.A1_3
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem A1.4. For d ≥ 2, equivalence at positive frequencies of the half-order inequality on nonempty bounded convex open sets in dimension d−1, the fixed smooth convex stretching result in dimension d, and its uniform form on nonempty compact smooth convex families. Given the smooth inputs in the guide."
+    lean: Polya.Paper.A1_4
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem A1.5. In dimension at least two and for each fixed facet bound, every positive error tolerance has a positive threshold for frequency times inradius on bounded full-dimensional open convex polytopes. The remainder uses Euclidean surface area."
+    lean: Polya.Polytope.uniform_expansion
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem A1.5. For M ≥ 4 and at most M facets in three dimensions, the uniform expansion, the positive-frequency gap under either large scaled volume or large aspect ratio, and the common high-index strict inequality hold on bounded full-dimensional open convex polytopes."
+    lean: Polya.Polytope.polytope_three
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem B1.1. For a product of at least sixteen nonempty finite-volume open factors of positive dimension and k > 0, write d for the total dimension and V for the volume. The volume deficit V − N(k)/(c_d k^d) is at least the positive integrated resolvent loss at d/(12k²) divided by 1000."
+    lean: Polya.Paper.products
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem B1.2. For nonempty finite-volume open factors A and B of dimensions p ≥ 2 and q ≥ 1, evaluate both integrated losses at (p+q)/(12k²), k > 0. Multiply each by the other volume to give X and Y. The product volume deficit is at least (X+Y)/17 if A has nonnegative deficit throughout (0,k], or at least (X+Y)/24 if its deficit is at least minus its first mean deficit divided by 2000 throughout (0,k]. For q ≥ 2 the bound max(X−15Y,Y−15X) is unconditional."
+    lean: Polya.Paper.stability
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem B1.3. At positive frequency for nonempty finite-volume open factors of dimensions p ≥ 1 and q ≥ 2, let P be the finite integrated section perimeter of the second factor in a unit direction. If the Cheeger constant of the first factor is at least 32P divided by the volume of the second, the product deficit has the stated positive lower bound."
+    lean: Polya.Paper.thin_products
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem B1.3. For nonempty finite-volume open factors of dimensions p ≥ 1 and q ≥ 2 with finite integrated section perimeter in a unit direction of the second factor, the explicit positive dilation range includes its upper endpoint at every positive frequency."
+    lean: Polya.Paper.dilation
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem B1.3. The dilation endpoint is positive for nonempty finite-volume open factors of dimensions p ≥ 1 and q ≥ 2 with finite integrated section perimeter in a unit direction of the second factor."
+    lean: Polya.Paper.scale_positive
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition A5.1. For 1 ≤ q < d and nonempty compact families of nonempty bounded smooth open sets, normalize the shortest axis to one. The section densities are integrable. As L tends to infinity the infimum of the rescaled deficits at positive frequencies with q-th largest singular value at least L tends to the infimum of the profiles with at least q long directions. Positivity of every such profile at every positive frequency implies positivity of the limit. Given the smooth inputs in the guide."
+    lean: Polya.Paper.A5_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary A8.1. For d ≥ 3, the uniform bound for the rescaled deficit at positive frequencies holds for bounded smooth open sets sufficiently near the unit ball under the stated alternative for the singular values. Given the smooth inputs in the guide."
+    lean: Polya.Paper.A8_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Comparison definition. The closed spectral sublevel set at any real energy is finite for nonempty finite-volume open sets in positive dimension."
+    lean: Polya.Spectral.finite_spectrum
+    module: RegistryChallenge
+    status: proved
+  - source: "Comparison definition. Positive dilation preserves openness and finite positive volume."
+    lean: Polya.Spectral.dilate_open
+    module: RegistryChallenge
+    status: proved
+  - source: "Comparison definition. Removing the Sobolev weight from complex L² data gives L² data."
+    lean: Polya.Spectral.Projection.unweightMem
+    module: RegistryChallenge
+    status: proved
+  - source: "Comparison definition. The weighted Fourier transform of a smooth real function compactly supported in U belongs to L²."
+    lean: Polya.Spectral.Projection.testMem
+    module: RegistryChallenge
+    status: proved
+  - source: "Comparison definition. An almost everywhere strongly measurable complex multiplier bounded in modulus by C maps complex L² to itself."
+    lean: Polya.Stationary.memLp_bdd_mul_L2Euc
+    module: RegistryChallenge
+    status: proved
+  - source: "Comparison definition. The modulus of the rescaled symbol at any real cutoff a is bounded by the absolute value of a."
+    lean: Polya.Stationary.norm_rescaledHemisphere_le
+    module: RegistryChallenge
+    status: proved
+  - source: "Comparison definition. The rescaled hemisphere multiplier is continuous at every real cutoff."
+    lean: Polya.Stationary.continuous_rescaledHemisphere
+    module: RegistryChallenge
+    status: proved
+  - source: "Comparison definition. The operator associated to a real quadratic form on Euclidean space is symmetric."
+    lean: Polya.Ellipsoid.formOperator_symmetric
+    module: RegistryChallenge
+    status: proved
+  - source: "Comparison definition. The weighted transform is additive on smooth real functions compactly supported in U."
+    lean: Polya.Spectral.Projection.lift_add
+    module: RegistryChallenge
+    status: proved
+  - source: "Comparison definition. The weighted transform respects real scaling of smooth real functions compactly supported in U."
+    lean: Polya.Spectral.Projection.lift_smul
+    module: RegistryChallenge
+    status: proved
+  - source: "Comparison definition. Multiplication by an almost everywhere strongly measurable complex function bounded in modulus by C ≥ 0 is additive on L²."
+    lean: Polya.Stationary.times_add
+    module: RegistryChallenge
+    status: proved
+  - source: "Comparison definition. Multiplication by an almost everywhere strongly measurable complex function bounded in modulus by C ≥ 0 respects complex scaling on L²."
+    lean: Polya.Stationary.times_smul
+    module: RegistryChallenge
+    status: proved
+  - source: "Comparison definition. An almost everywhere strongly measurable complex multiplier bounded in modulus by C ≥ 0 has L² operator norm at most C."
+    lean: Polya.Stationary.times_bound
+    module: RegistryChallenge
+    status: proved
